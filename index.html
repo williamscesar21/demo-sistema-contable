@@ -42,32 +42,33 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      overflow-x: hidden;
       width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: #E9EBEE;
       color: var(--text-primary);
-      min-height: 100dvh;
+      height: 100dvh;
       padding: 14px;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Outer floating app shell (desktop) */
+    /* Outer floating app shell (desktop fixed viewport shell) */
     .app-shell {
       max-width: 1440px;
       width: 100%;
+      height: calc(100dvh - 28px);
       margin: 0 auto;
       background: var(--bg-canvas);
       border-radius: 26px;
       border: 1px solid rgba(255,255,255,0.85);
       box-shadow: 0 24px 64px rgba(15, 23, 42, 0.08);
-      overflow-x: hidden;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      min-height: calc(100dvh - 28px);
     }
 
     /* ==================== TOPBAR ==================== */
@@ -79,8 +80,7 @@
       justify-content: space-between;
       gap: 12px;
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
+      flex-shrink: 0;
       z-index: 40;
     }
 
@@ -310,9 +310,11 @@
       display: grid;
       grid-template-columns: 238px minmax(0, 1fr);
       gap: 18px;
-      padding: 18px 20px 24px;
+      padding: 16px 20px;
       flex: 1;
-      align-items: start;
+      min-height: 0;
+      overflow: hidden;
+      align-items: stretch;
     }
 
     .sidebar-backdrop {
@@ -328,14 +330,16 @@
     .sidebar {
       background: var(--surface);
       border-radius: var(--radius-xl);
-      padding: 16px 12px;
+      padding: 14px 12px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      position: sticky;
-      top: 78px;
+      gap: 12px;
+      height: 100%;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #E2E5EC transparent;
     }
     .drawer-header {
       display: none;
@@ -412,7 +416,21 @@
     .ai-quick-cta:hover { background: var(--accent); color: #fff; }
 
     /* ==================== MAIN CONTENT ==================== */
-    .main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      height: 100%;
+      overflow-y: auto;
+      padding-right: 4px;
+      padding-bottom: 18px;
+      scrollbar-width: thin;
+      scrollbar-color: #D5D9E2 transparent;
+    }
+    .main::-webkit-scrollbar, .sidebar::-webkit-scrollbar { width: 6px; }
+    .main::-webkit-scrollbar-thumb, .sidebar::-webkit-scrollbar-thumb { background: #D8DCE4; border-radius: 99px; }
+    .main::-webkit-scrollbar-track, .sidebar::-webkit-scrollbar-track { background: transparent; }
 
     .page-header {
       display: flex;
@@ -657,6 +675,8 @@
     .bar-col.highlighted .bar-tooltip,
     .bar-col:hover .bar-dot,
     .bar-col:hover .bar-tooltip { opacity: 1; }
+    .bars-row:hover .bar-col:not(:hover) .bar-dot,
+    .bars-row:hover .bar-col:not(:hover) .bar-tooltip { opacity: 0; }
     .x-label { position: absolute; bottom: -22px; font-size: 11px; font-weight: 500; color: var(--text-muted); }
 
     /* Stacked Chart */
@@ -1130,9 +1150,10 @@
     }
 
     @media (max-width: 900px) {
-      body { padding: 0; background: var(--bg-canvas); }
-      .app-shell { border-radius: 0; border: none; box-shadow: none; min-height: 100dvh; }
-      .topbar { padding: 10px 12px; gap: 8px; }
+      html, body { height: auto; overflow-x: clip; overflow-y: auto; }
+      body { padding: 0; background: var(--bg-canvas); height: auto; min-height: 100dvh; }
+      .app-shell { border-radius: 0; border: none; box-shadow: none; height: auto; min-height: 100dvh; overflow: visible; }
+      .topbar { padding: 10px 12px; gap: 8px; position: sticky; top: 0; }
       .topbar-left { gap: 8px; }
       .mobile-menu-btn { display: inline-flex; width: 38px; height: 38px; }
       .topbar .company-switcher, .topbar .profile-pill, .topbar .bcv-label-txt, .topbar .bcv-rate-val { display: none; }
@@ -1148,7 +1169,10 @@
         grid-template-columns: minmax(0, 1fr);
         padding: 12px 12px 92px;
         gap: 14px;
+        overflow: visible;
+        height: auto;
       }
+      .main { height: auto; overflow: visible; padding-right: 0; padding-bottom: 0; }
 
       /* Slide-out Drawer Sidebar on Mobile */
       .sidebar {
@@ -1379,13 +1403,19 @@
             <button class="nav-item" data-view="accounting" onclick="switchView('accounting')">
               <span class="nav-item-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-                Estados Financieros
+                Estados y Entregables
+              </span>
+            </button>
+            <button class="nav-item" data-view="payroll" onclick="switchView('payroll')">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Prestaciones y Nómina
               </span>
             </button>
             <button class="nav-item" data-view="banks" onclick="switchView('banks')">
               <span class="nav-item-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-                Bancos y Nómina
+                Bancos y Parafiscales
               </span>
             </button>
           </div>
@@ -1889,20 +1919,25 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 8: ESTADOS FINANCIEROS ==================== -->
+        <!-- ==================== VIEW 8: ESTADOS FINANCIEROS Y ENTREGABLES CPC ==================== -->
         <section class="view" id="view-accounting">
           <div class="page-header">
             <div>
-              <h1 class="page-title">Estados Financieros (VEN-NIF)</h1>
-              <p class="page-subtitle">Reportes bimonetarios en bolívares y dólares listos para entregar al cliente o al banco</p>
+              <h1 class="page-title">Estados Financieros y Entregables CPC</h1>
+              <p class="page-subtitle">Informes VEN-NIF bimonetarios y documentos formales listos para visado del Colegio (RAP/FCCPV), bancos y Registro Mercantil</p>
             </div>
             <div class="header-actions">
               <button class="btn btn-soft" onclick="showToast('Diferencial cambiario de diciembre calculado y cuadrado.')">Ajuste Cambiario</button>
-              <button class="btn btn-primary" onclick="showToast('Expediente Bancario PDF generado con notas revelatorias listo para firma CPC.')">Exportar para Banco (PDF)</button>
+              <button class="btn btn-primary" onclick="openDocPreview('eeff')">Ver Expediente Bancario</button>
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="filter-tabs">
+            <button class="filter-tab active" onclick="switchAccTab('eeff', this)">📊 Estados Financieros VEN-NIF</button>
+            <button class="filter-tab" onclick="switchAccTab('deliverables', this)">🏛️ Entregables CPC (Bancos y Registro)</button>
+          </div>
+
+          <div id="accTabEeff" class="grid-2">
             <div class="card">
               <div class="card-head">
                 <div>
@@ -1929,8 +1964,8 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <div class="card-title">Asientos Contables Automáticos</div>
-                  <div class="card-sub">Generados al confirmar compras, ventas y retenciones</div>
+                  <div class="card-title">Asientos Automáticos y Depreciación</div>
+                  <div class="card-sub">Libro Diario en partida doble generado automáticamente</div>
                 </div>
               </div>
               <div class="table-wrap">
@@ -1941,19 +1976,189 @@
                     <tr><td>1.1.05 Crédito Fiscal IVA 16 %</td><td class="num">6.160,00</td><td>—</td></tr>
                     <tr><td>2.1.04 Retención IVA (75 %)</td><td>—</td><td class="num">4.620,00</td></tr>
                     <tr><td>2.1.01 Proveedores por Pagar</td><td>—</td><td class="num">40.040,00</td></tr>
+                    <tr><td>6.3.01 Depreciación Activos Fijos (Dic)</td><td class="num">11.420,00</td><td>—</td></tr>
+                    <tr><td>1.2.09 Depreciación Acumulada</td><td>—</td><td class="num">11.420,00</td></tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
+
+          <div id="accTabDeliverables" class="grid-3" style="display:none;">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <span class="status-pill st-green" style="margin-bottom:8px;">Bancos / Créditos</span>
+                <div style="font-weight:800;font-size:15px;">Certificación de Ingresos</div>
+                <p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;">Constancia formal de ingresos para personas naturales o socios, con soportes verificados y bloque de firma CPC para visado.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openDocPreview('cert_ingresos')">Generar / Vista Previa</button>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <span class="status-pill st-blue" style="margin-bottom:8px;">NISR 4410 · Bancos</span>
+                <div style="font-weight:800;font-size:15px;">Balance Personal</div>
+                <p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;">Informe de compilación con activos, pasivos y patrimonio de persona natural listo para apertura de cuentas o créditos.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openDocPreview('balance_personal')">Generar / Vista Previa</button>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <span class="status-pill st-amber" style="margin-bottom:8px;">Registro Mercantil</span>
+                <div style="font-weight:800;font-size:15px;">Informe del Comisario</div>
+                <p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;">Opinión sobre la gestión administrativa y razonabilidad de los estados financieros para Asamblea de Accionistas.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openDocPreview('comisario')">Generar / Vista Previa</button>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <span class="status-pill st-green" style="margin-bottom:8px;">VEN-NIF · Completo</span>
+                <div style="font-weight:800;font-size:15px;">Juego de Estados Financieros</div>
+                <p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;">Situación Financiera, Resultados, Flujo de Efectivo, Patrimonio y Notas Revelatorias listos para visado RAP.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openDocPreview('eeff')">Generar / Vista Previa</button>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <span class="status-pill st-red" style="margin-bottom:8px;">Cierre Anual ISLR</span>
+                <div style="font-weight:800;font-size:15px;">Conciliación Fiscal (DPJ)</div>
+                <p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;">Hoja de trabajo que separa gastos deducibles y no deducibles (IGTF, multas, sin soporte) para la declaración definitiva anual.</p>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="showToast('Hoja de trabajo DPJ-99026 generada con partidas no deducibles.')">Descargar Hoja de Trabajo</button>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <span class="status-pill st-gray" style="margin-bottom:8px;">Control de Activos</span>
+                <div style="font-weight:800;font-size:15px;">Cédula de Activos Fijos y AxI</div>
+                <p style="font-size:12.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;">Tabla de depreciación mensual por activo, valor neto en libros y ajuste por inflación (BA VEN-NIF 2).</p>
+              </div>
+              <button class="btn btn-soft btn-sm" onclick="showToast('Cédula de Activos Fijos y Depreciación exportada en PDF/Excel.')">Exportar Cédula</button>
+            </div>
+          </div>
         </section>
 
-        <!-- ==================== VIEW 9: BANCOS Y NÓMINA ==================== -->
+        <!-- ==================== VIEW 8B: PRESTACIONES SOCIALES Y NÓMINA (LOTTT) ==================== -->
+        <section class="view" id="view-payroll">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Prestaciones Sociales y Nómina (LOTTT)</h1>
+              <p class="page-subtitle">Cálculo automático de Salario Integral, Garantía Trimestral vs. Retroactivo (Art. 142), intereses BCV, vacaciones, utilidades y liquidación</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-soft" onclick="downloadFaovTxt()">⬇ Archivo FAOV</button>
+              <button class="btn btn-primary" onclick="openDocPreview('liquidacion')">Imprimir Finiquito</button>
+            </div>
+          </div>
+
+          <div class="filter-tabs">
+            <button class="filter-tab active" onclick="switchPayrollTab('calc', this)">🧮 Calculadora Prestaciones y Liquidación</button>
+            <button class="filter-tab" onclick="switchPayrollTab('roster', this)">👥 Nómina del Mes y Recibos</button>
+          </div>
+
+          <!-- Tab 1: Interactive LOTTT Prestaciones & Liquidación Calculator -->
+          <div id="payrollTabCalc" class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Datos del Trabajador (Art. 142 LOTTT)</div>
+                  <div class="card-sub">Modifica cualquier valor y el sistema recalcula al instante</div>
+                </div>
+              </div>
+              <div class="field-grid" style="margin-top:0;">
+                <div class="field" style="grid-column: 1 / -1;">
+                  <label>Trabajador (ejemplo rápido)</label>
+                  <select id="liqWorker" onchange="loadWorkerPreset(this.value)">
+                    <option value="w1">Juan Pérez · V-18.492.011 (Vendedor · 3 años, 8 meses)</option>
+                    <option value="w2">Ana Gómez · V-24.109.283 (Administradora · 2 años, 3 meses)</option>
+                    <option value="w3">Carlos Silva · V-29.847.120 (Almacenista · 1 año, 2 meses)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Salario Mensual Normal (USD)</label>
+                  <input id="liqSalaryUsd" type="number" value="280" oninput="recalcPrestaciones()" />
+                </div>
+                <div class="field">
+                  <label>Años de servicio</label>
+                  <input id="liqYears" type="number" min="0" max="40" value="3" oninput="recalcPrestaciones()" />
+                </div>
+                <div class="field">
+                  <label>Meses adicionales (0–11)</label>
+                  <input id="liqMonths" type="number" min="0" max="11" value="8" oninput="recalcPrestaciones()" />
+                </div>
+                <div class="field">
+                  <label>Días de Utilidades al año</label>
+                  <input id="liqUtilDays" type="number" min="30" max="120" value="30" oninput="recalcPrestaciones()" />
+                </div>
+                <div class="field">
+                  <label>Motivo de egreso</label>
+                  <select id="liqReason" onchange="recalcPrestaciones()">
+                    <option value="renuncia">Renuncia / Retiro voluntario</option>
+                    <option value="despido">Despido injustificado (+ Indemniz. Art. 92)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Anticipos entregados (USD)</label>
+                  <input id="liqAdvanceUsd" type="number" min="0" value="150" oninput="recalcPrestaciones()" />
+                </div>
+              </div>
+
+              <div style="margin-top:14px;padding:12px;border-radius:14px;background:var(--surface-muted);font-size:12.5px;" id="integralBreakdown"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Resultado de Liquidación (Finiquito)</div>
+                  <div class="card-sub">Aplica automáticamente la Regla de Oro (paga el mayor entre A y B)</div>
+                </div>
+                <span class="status-pill st-green">Art. 142 LOTTT</span>
+              </div>
+
+              <div class="grid-2" style="gap:10px;margin-bottom:14px;" id="dualComparisonCards"></div>
+
+              <div id="liquidationDetailRows" style="display:flex;flex-direction:column;gap:6px;font-size:13px;"></div>
+
+              <div style="margin-top:14px;padding:14px;border-radius:14px;background:var(--accent-soft);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:11px;font-weight:800;color:var(--accent);">TOTAL NETO A PAGAR (FINIQUITO)</div>
+                  <div style="font-size:12px;color:var(--text-secondary);" id="liqTotalBsNote">Equivalente en bolívares a tasa BCV</div>
+                </div>
+                <div style="font-size:22px;font-weight:800;color:var(--accent);" id="liqTotalUsd">$0,00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Monthly Payroll Roster & Deductions -->
+          <div id="payrollTabRoster" class="card" style="display:none;">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Nómina Mensual y Recibos de Pago — Diciembre 2026</div>
+                <div class="card-sub">Incluye Cestaticket ($40 BCV no salarial), IVSS (4 %), FAOV (1 %) y Paro Forzoso RPE (0,5 %)</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="showToast('Recibos de pago digitales enviados a los 14 trabajadores por WhatsApp y correo.')">Enviar Recibos (14)</button>
+            </div>
+            <div class="table-wrap desktop-table-only">
+              <table>
+                <thead>
+                  <tr><th>Trabajador</th><th>Sueldo Base</th><th>Cestaticket</th><th>Deducciones Ley</th><th>Neto a Pagar</th><th>Garantía Trim.</th></tr>
+                </thead>
+                <tbody id="payrollRosterTable"></tbody>
+              </table>
+            </div>
+            <div class="mobile-cards" id="payrollRosterMobile"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 9: BANCOS Y PARAFISCALES ==================== -->
         <section class="view" id="view-banks">
           <div class="page-header">
             <div>
-              <h1 class="page-title">Bancos, Nómina y Parafiscales</h1>
-              <p class="page-subtitle">Conciliación bancaria asistida + cálculo mensual de Ley de Pensiones (9 %), IVSS, FAOV, INCES y Alcaldía</p>
+              <h1 class="page-title">Bancos y Aportes Parafiscales</h1>
+              <p class="page-subtitle">Conciliación bancaria asistida + aportes patronales (Ley de Pensiones 9 %, IVSS, FAOV, INCES y Alcaldía)</p>
             </div>
             <button class="btn btn-primary" onclick="autoReconcileAll()">⚡ Conciliar bancos en 1 clic</button>
           </div>
@@ -2158,6 +2363,22 @@
     </div>
   </div>
 
+  <!-- MODAL: VISTA PREVIA DE ENTREGABLE CPC / LIQUIDACIÓN -->
+  <div class="modal-backdrop" id="docPreviewModal" onclick="if(event.target===this) closeDocPreview()">
+    <div class="modal-box" style="max-width:600px;max-height:88dvh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="font-size:16px;font-weight:800;" id="docPreviewTitle">Vista Previa del Documento</h3>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="closeDocPreview()">✕</button>
+      </div>
+      <div id="docPreviewBody" style="background:#FFFDF9;border:1px solid var(--border-strong);border-radius:14px;padding:18px;font-size:13px;line-height:1.55;"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn" style="flex:1;" onclick="closeDocPreview()">Cerrar</button>
+        <button class="btn btn-soft" style="flex:1;" onclick="showToast('Documento enviado por WhatsApp al cliente.')">Enviar al Cliente</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer"></div>
 
   <script>
@@ -2224,6 +2445,8 @@
       document.querySelectorAll('.mbn-item').forEach(btn => btn.classList.toggle('active', btn.dataset.view === viewName));
       document.getElementById('notifPopover').classList.remove('open');
       toggleDrawer(false);
+      const mainEl = document.querySelector('.main');
+      if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -3079,6 +3302,214 @@
       showToast('4 de 4 movimientos bancarios conciliados automáticamente.');
     }
 
+    // ==================== PRESTACIONES LOTTT & ENTREGABLES CPC ====================
+    const workerPresets = {
+      w1: { name: 'Juan Pérez', ci: 'V-18.492.011', role: 'Vendedor', salaryUsd: 280, years: 3, months: 8, utilDays: 30, advUsd: 150 },
+      w2: { name: 'Ana Gómez', ci: 'V-24.109.283', role: 'Administradora', salaryUsd: 420, years: 2, months: 3, utilDays: 45, advUsd: 0 },
+      w3: { name: 'Carlos Silva', ci: 'V-29.847.120', role: 'Almacenista', salaryUsd: 220, years: 1, months: 2, utilDays: 30, advUsd: 50 },
+    };
+    let lastLiqResult = null;
+
+    function switchPayrollTab(tab, btn) {
+      btn.parentElement.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('payrollTabCalc').style.display = tab === 'calc' ? 'grid' : 'none';
+      document.getElementById('payrollTabRoster').style.display = tab === 'roster' ? 'block' : 'none';
+    }
+
+    function switchAccTab(tab, btn) {
+      btn.parentElement.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('accTabEeff').style.display = tab === 'eeff' ? 'grid' : 'none';
+      document.getElementById('accTabDeliverables').style.display = tab === 'deliverables' ? 'grid' : 'none';
+    }
+
+    function loadWorkerPreset(id) {
+      const w = workerPresets[id];
+      if (!w) return;
+      document.getElementById('liqSalaryUsd').value = w.salaryUsd;
+      document.getElementById('liqYears').value = w.years;
+      document.getElementById('liqMonths').value = w.months;
+      document.getElementById('liqUtilDays').value = w.utilDays;
+      document.getElementById('liqAdvanceUsd').value = w.advUsd;
+      recalcPrestaciones();
+    }
+
+    function recalcPrestaciones() {
+      const wId = document.getElementById('liqWorker').value;
+      const w = workerPresets[wId] || workerPresets.w1;
+      const salaryUsd = Math.max(0, parseFloat(document.getElementById('liqSalaryUsd').value) || 0);
+      const years = Math.max(0, parseInt(document.getElementById('liqYears').value, 10) || 0);
+      const months = Math.min(11, Math.max(0, parseInt(document.getElementById('liqMonths').value, 10) || 0));
+      const utilDays = Math.min(120, Math.max(30, parseInt(document.getElementById('liqUtilDays').value, 10) || 30));
+      const reason = document.getElementById('liqReason').value;
+      const advUsd = Math.max(0, parseFloat(document.getElementById('liqAdvanceUsd').value) || 0);
+
+      const bvDays = Math.min(30, 15 + Math.max(0, years - 1));
+      const dailyNormal = salaryUsd / 30;
+      const aliqUtil = (dailyNormal * utilDays) / 360;
+      const aliqBv = (dailyNormal * bvDays) / 360;
+      const dailyIntegral = dailyNormal + aliqUtil + aliqBv;
+
+      // Método A: Garantía Trimestral (15 días/trimestre) + Días Adicionales (2 días/año desde año 2, tope 30)
+      const totalMonths = years * 12 + months;
+      const quarters = Math.floor(totalMonths / 3);
+      let extraDays = 0;
+      for (let y = 2; y <= years; y++) extraDays += Math.min(30, (y - 1) * 2);
+      const diasGarantia = totalMonths < 3 ? totalMonths * 5 : (quarters * 15) + extraDays;
+      // En práctica real las garantías históricas se acumularon a salarios anteriores (simulamos ~82% del último integral para mostrar el contraste real)
+      const methodAUsd = diasGarantia * dailyIntegral * 0.85;
+
+      // Método B: Retroactivo (30 días por año o fracción > 6 meses al último salario integral)
+      const retroYears = years + (months > 6 ? 1 : 0);
+      const diasRetro = totalMonths < 3 ? totalMonths * 5 : retroYears * 30;
+      const methodBUsd = diasRetro * dailyIntegral;
+
+      const winnerIsB = methodBUsd >= methodAUsd;
+      const prestacionesUsd = Math.max(methodAUsd, methodBUsd);
+      const interesesUsd = methodAUsd * 0.145; // Intereses acumulados Art. 143 tasa activa BCV aprox.
+      const vacFracUsd = (months / 12) * bvDays * dailyNormal;
+      const bvFracUsd = (months / 12) * bvDays * dailyNormal;
+      const utilFracUsd = (months / 12) * utilDays * dailyNormal;
+      const indemnizUsd = reason === 'despido' ? prestacionesUsd : 0;
+      const totalNetoUsd = Math.max(0, prestacionesUsd + interesesUsd + vacFracUsd + bvFracUsd + utilFracUsd + indemnizUsd - advUsd);
+
+      lastLiqResult = { w, salaryUsd, years, months, bvDays, utilDays, dailyNormal, aliqUtil, aliqBv, dailyIntegral, diasGarantia, diasRetro, methodAUsd, methodBUsd, winnerIsB, prestacionesUsd, interesesUsd, vacFracUsd, bvFracUsd, utilFracUsd, indemnizUsd, advUsd, totalNetoUsd, reason };
+
+      document.getElementById('integralBreakdown').innerHTML = `
+        <div style="font-weight:800;margin-bottom:6px;color:var(--text-primary);">Desglose del Salario Integral Diario (Art. 104 LOTTT)</div>
+        <div style="display:flex;justify-content:space-between;"><span>Salario Diario Normal ($${salaryUsd.toFixed(2)} ÷ 30):</span><strong>$${dailyNormal.toFixed(2)}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>+ Alícuota Utilidades (${utilDays} días ÷ 360):</span><strong>$${aliqUtil.toFixed(2)}</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>+ Alícuota Bono Vacacional (${bvDays} días ÷ 360):</span><strong>$${aliqBv.toFixed(2)}</strong></div>
+        <div style="display:flex;justify-content:space-between;border-top:1px dashed #D5D9E2;margin-top:6px;padding-top:6px;color:var(--accent);"><strong>Salario Integral Diario:</strong><strong>$${dailyIntegral.toFixed(2)} (${fmtBs(dailyIntegral * BCV_RATE)})</strong></div>
+      `;
+
+      document.getElementById('dualComparisonCards').innerHTML = `
+        <div style="padding:12px;border-radius:14px;border:1.5px solid ${!winnerIsB ? 'var(--green-text)' : 'var(--border)'};background:${!winnerIsB ? '#F2FBF6' : 'var(--surface-muted)'};">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+            <span style="font-size:11px;font-weight:700;color:var(--text-secondary);">MÉTODO A · GARANTÍA</span>
+            ${!winnerIsB ? '<span class="status-pill st-green" style="font-size:10px;padding:2px 6px;">GANA</span>' : ''}
+          </div>
+          <div class="num" style="font-size:18px;margin-top:4px;">$${methodAUsd.toFixed(2)}</div>
+          <div style="font-size:11px;color:var(--text-muted);">${diasGarantia} días (${quarters} trim. + ${extraDays} adic.)</div>
+        </div>
+        <div style="padding:12px;border-radius:14px;border:1.5px solid ${winnerIsB ? 'var(--green-text)' : 'var(--border)'};background:${winnerIsB ? '#F2FBF6' : 'var(--surface-muted)'};">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+            <span style="font-size:11px;font-weight:700;color:var(--text-secondary);">MÉTODO B · RETROACTIVO</span>
+            ${winnerIsB ? '<span class="status-pill st-green" style="font-size:10px;padding:2px 6px;">GANA</span>' : ''}
+          </div>
+          <div class="num" style="font-size:18px;margin-top:4px;">$${methodBUsd.toFixed(2)}</div>
+          <div style="font-size:11px;color:var(--text-muted);">${diasRetro} días (${retroYears} año${retroYears === 1 ? '' : 's'} × 30 días)</div>
+        </div>
+      `;
+
+      document.getElementById('liquidationDetailRows').innerHTML = `
+        <div class="inv-row"><span>Prestaciones Sociales (Mayor entre A y B)</span><span class="num">$${prestacionesUsd.toFixed(2)}</span></div>
+        <div class="inv-row"><span>Intereses sobre Prestaciones (Art. 143 BCV)</span><span class="num">$${interesesUsd.toFixed(2)}</span></div>
+        <div class="inv-row"><span>Vacaciones Fraccionadas (${months} meses)</span><span class="num">$${vacFracUsd.toFixed(2)}</span></div>
+        <div class="inv-row"><span>Bono Vacacional Fraccionado</span><span class="num">$${bvFracUsd.toFixed(2)}</span></div>
+        <div class="inv-row"><span>Utilidades Fraccionadas</span><span class="num">$${utilFracUsd.toFixed(2)}</span></div>
+        ${indemnizUsd > 0 ? `<div class="inv-row" style="color:var(--red-text);"><span>Indemnización Despido Injustificado (Art. 92)</span><span class="num">+$${indemnizUsd.toFixed(2)}</span></div>` : ''}
+        ${advUsd > 0 ? `<div class="inv-row" style="color:var(--text-secondary);"><span>(-) Anticipos otorgados (Art. 144)</span><span class="num">-$${advUsd.toFixed(2)}</span></div>` : ''}
+      `;
+
+      document.getElementById('liqTotalUsd').textContent = '$' + totalNetoUsd.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('liqTotalBsNote').textContent = `Equivalente: ${fmtBs(totalNetoUsd * BCV_RATE)} a tasa BCV`;
+    }
+
+    function renderPayrollRoster() {
+      const staff = [
+        { name: 'Juan Pérez', ci: 'V-18.492.011', role: 'Vendedor', baseUsd: 280, cestaUsd: 40 },
+        { name: 'Ana Gómez', ci: 'V-24.109.283', role: 'Administradora', baseUsd: 420, cestaUsd: 40 },
+        { name: 'Carlos Silva', ci: 'V-29.847.120', role: 'Almacenista', baseUsd: 220, cestaUsd: 40 },
+        { name: 'Mariana Ruiz', ci: 'V-26.310.449', role: 'Cajera', baseUsd: 240, cestaUsd: 40 },
+      ];
+      const rows = staff.map(s => {
+        const ded = s.baseUsd * 0.055; // IVSS 4% + FAOV 1% + RPE 0.5%
+        const neto = s.baseUsd + s.cestaUsd - ded;
+        const trim = (s.baseUsd / 30) * 1.125 * 15;
+        return { ...s, ded, neto, trim };
+      });
+      document.getElementById('payrollRosterTable').innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong><div style="font-size:11px;color:var(--text-muted);">${r.ci} · ${r.role}</div></td>
+          <td class="num">$${r.baseUsd.toFixed(2)}</td>
+          <td class="num">$${r.cestaUsd.toFixed(2)}</td>
+          <td class="num" style="color:var(--red-text)">-$${r.ded.toFixed(2)}</td>
+          <td class="num" style="color:var(--green-text)">$${r.neto.toFixed(2)}</td>
+          <td class="num">$${r.trim.toFixed(2)}</td>
+        </tr>
+      `).join('');
+      document.getElementById('payrollRosterMobile').innerHTML = rows.map(r => `
+        <div class="m-card" style="padding:12px;">
+          <div class="m-card-head">
+            <div><strong>${r.name}</strong><div style="font-size:11.5px;color:var(--text-muted);">${r.ci} · ${r.role}</div></div>
+            <span class="status-pill st-green">Neto $${r.neto.toFixed(2)}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-secondary);">Sueldo $${r.baseUsd} + Cestaticket $${r.cestaUsd} − Ley $${r.ded.toFixed(2)} · Garantía Trim.: <strong>$${r.trim.toFixed(2)}</strong></div>
+        </div>
+      `).join('');
+    }
+
+    function openDocPreview(type) {
+      const comp = companies.find(c => c.id === selectedCompanyId) || companies[0];
+      const titles = {
+        cert_ingresos: 'Certificación de Ingresos (CPC)',
+        balance_personal: 'Balance Personal — Compilación NISR 4410',
+        comisario: 'Informe del Comisario (Código de Comercio)',
+        eeff: 'Juego de Estados Financieros VEN-NIF (Bancos / Registro)',
+        liquidacion: 'Recibo de Liquidación de Prestaciones Sociales (LOTTT)'
+      };
+      document.getElementById('docPreviewTitle').textContent = titles[type] || 'Documento Contable';
+
+      let body = '';
+      if (type === 'liquidacion' && lastLiqResult) {
+        const L = lastLiqResult;
+        body = `
+          <div style="text-align:center;border-bottom:1px solid #DDD;padding-bottom:10px;margin-bottom:12px;">
+            <strong style="font-size:15px;">${comp.name}</strong><br/>
+            <span style="color:var(--text-secondary)">RIF: ${comp.rif} · LIQUIDACIÓN DE PRESTACIONES SOCIALES (ART. 142 LOTTT)</span>
+          </div>
+          <div><strong>Trabajador:</strong> ${L.w.name} (${L.w.ci}) · Cargo: ${L.w.role}</div>
+          <div><strong>Tiempo de servicio:</strong> ${L.years} años y ${L.months} meses · <strong>Motivo:</strong> ${L.reason === 'despido' ? 'Despido Injustificado' : 'Retiro Voluntario'}</div>
+          <div><strong>Salario Integral Diario:</strong> $${L.dailyIntegral.toFixed(2)} (${fmtBs(L.dailyIntegral * BCV_RATE)})</div>
+          <hr style="border:none;border-top:1px dashed #CCC;margin:10px 0;"/>
+          <div class="inv-row"><span>Prestaciones Sociales (${L.winnerIsB ? 'Retroactivo' : 'Garantía'}):</span><strong>$${L.prestacionesUsd.toFixed(2)}</strong></div>
+          <div class="inv-row"><span>Intereses sobre Prestaciones (Art. 143):</span><strong>$${L.interesesUsd.toFixed(2)}</strong></div>
+          <div class="inv-row"><span>Vacaciones + Bono Vac. + Utilidades Frac.:</span><strong>$${(L.vacFracUsd + L.bvFracUsd + L.utilFracUsd).toFixed(2)}</strong></div>
+          ${L.indemnizUsd > 0 ? `<div class="inv-row"><span>Indemnización Art. 92:</span><strong>$${L.indemnizUsd.toFixed(2)}</strong></div>` : ''}
+          ${L.advUsd > 0 ? `<div class="inv-row"><span>(-) Anticipos recibidos:</span><strong>-$${L.advUsd.toFixed(2)}</strong></div>` : ''}
+          <div class="inv-row" style="border-top:1px solid #222;margin-top:8px;padding-top:8px;font-size:15px;">
+            <strong>TOTAL NETO A RECIBIR:</strong><strong>$${L.totalNetoUsd.toFixed(2)} (${fmtBs(L.totalNetoUsd * BCV_RATE)})</strong>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;text-align:center;font-size:11.5px;color:var(--text-secondary);">
+            <div style="border-top:1px solid #888;padding-top:6px;">Firma del Trabajador<br/>${L.w.ci}</div>
+            <div style="border-top:1px solid #888;padding-top:6px;">Por la Empresa / Lcda. María González<br/>CPC #48.920</div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div style="text-align:center;border-bottom:1px solid #DDD;padding-bottom:10px;margin-bottom:12px;">
+            <strong style="font-size:15px;">${titles[type]}</strong><br/>
+            <span style="color:var(--text-secondary)">${comp.name} · RIF ${comp.rif} · Al 31 de Diciembre de 2026</span>
+          </div>
+          <p style="margin-bottom:10px;">He compilado y revisado los soportes contables, libros legales (Diario, Mayor e Inventario), declaraciones fiscales y movimientos bancarios correspondientes a <strong>${comp.name}</strong> de conformidad con las normas <strong>VEN-NIF / NISR 4410</strong> vigentes en la República Bolivariana de Venezuela.</p>
+          <div style="background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:10px 12px;margin-bottom:12px;">
+            <div class="inv-row"><span>Ingresos Verificados (Dic 2026):</span><strong>${fmtMoney(comp.revUsd)}</strong></div>
+            <div class="inv-row"><span>Costos y Gastos Operacionales:</span><strong>${fmtMoney(comp.costUsd)}</strong></div>
+            <div class="inv-row"><span>Resultado Neto del Período:</span><strong style="color:var(--accent)">${fmtMoney(comp.revUsd - comp.costUsd)}</strong></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:12px;border-top:1px dashed #CCC;">
+            <div style="font-size:12px;"><strong>Lcda. María González</strong><br/>Contador Público Colegiado · CPC #48.920</div>
+            <div style="border:1.5px dashed var(--accent);border-radius:10px;padding:6px 10px;font-size:11px;font-weight:700;color:var(--accent);text-align:center;">ESPACIO VISADO DIGITAL<br/>FCCPV / RAP QR</div>
+          </div>
+        `;
+      }
+      document.getElementById('docPreviewBody').innerHTML = body;
+      document.getElementById('docPreviewModal').classList.add('open');
+    }
+    function closeDocPreview() { document.getElementById('docPreviewModal').classList.remove('open'); }
+
     // ==================== BOOT ====================
     initCompanySelectors();
     renderDashboard();
@@ -3090,6 +3521,8 @@
     renderCompaniesGrid();
     renderCalendar();
     renderBankTable(false);
+    recalcPrestaciones();
+    renderPayrollRoster();
   </script>
 </body>
 </html>
