@@ -740,6 +740,24 @@
     .st-amber { background: var(--amber-bg); color: var(--amber-text); }
     .st-blue { background: var(--blue-bg); color: var(--blue-text); }
     .st-gray { background: #F1F3F6; color: var(--text-secondary); }
+    .ico { width: 15px; height: 15px; display: inline-block; vertical-align: -2.5px; flex-shrink: 0; }
+    .ico-sm { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; flex-shrink: 0; }
+    .sdot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .sdot-green { background: #16A34A; }
+    .sdot-amber { background: #D97706; }
+    .sdot-red { background: #DC2626; }
+    .sdot-blue { background: #2563EB; }
+    .bank-chip-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .bank-chip {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    @media (max-width: 900px) { .bank-chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     /* Mobile-friendly list cards (auto shown on mobile instead of wide tables) */
     .mobile-cards { display: none; flex-direction: column; gap: 10px; }
@@ -804,6 +822,7 @@
     .ocr-split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; align-items: start; }
     .filter-tabs { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .filter-tab {
+      display: inline-flex; align-items: center; gap: 6px;
       border: 1px solid var(--border);
       background: var(--surface-muted);
       color: var(--text-secondary);
@@ -904,6 +923,7 @@
       gap: 4px;
     }
     .scope-switch button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       border: none;
       background: transparent;
       border-radius: 9px;
@@ -1337,7 +1357,7 @@
               <div style="font-size:11px;color:var(--text-muted);">Lcda. María González</div>
             </div>
           </div>
-          <button class="icon-btn" style="width:34px;height:34px;" onclick="toggleDrawer(false)" aria-label="Cerrar menú">✕</button>
+          <button class="icon-btn" style="width:34px;height:34px;" onclick="toggleDrawer(false)" aria-label="Cerrar menú"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
 
         <div class="nav-group">
@@ -1422,7 +1442,7 @@
             <button class="nav-item" data-view="banks" onclick="switchView('banks')">
               <span class="nav-item-left">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-                Bancos y Parafiscales
+                Banca Conectada
               </span>
             </button>
           </div>
@@ -1562,7 +1582,7 @@
               Acepta fotos de WhatsApp, reportes Z y facturas escaneadas. El sistema detecta duplicadas, aplica la tasa BCV del día y sugiere la cuenta contable.
             </div>
             <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;justify-content:center;width:100%;">
-              <button class="btn btn-primary" onclick="simulateBulkUpload(100)">⚡ Simular carga de 100 facturas</button>
+              <button class="btn btn-primary" onclick="simulateBulkUpload(100)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Simular carga de 100 facturas</button>
               <label class="btn" style="cursor:pointer;">
                 Elegir archivos
                 <input type="file" multiple accept="image/*,.pdf" style="display:none" onchange="handleRealFiles(this.files)" />
@@ -1579,22 +1599,22 @@
 
           <div class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-top"><span class="kpi-label">Recibidas</span><span class="kpi-icon">📄</span></div>
+              <div class="kpi-top"><span class="kpi-label">Recibidas</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div></div>
               <div class="kpi-mid"><span class="kpi-value" id="ocrStatTotal">100</span><span class="trend-pill trend-up">Leídas</span></div>
               <div class="kpi-foot">Listas en <strong>14 seg</strong></div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-top"><span class="kpi-label">Listas para cargar</span><span class="kpi-icon">✅</span></div>
+              <div class="kpi-top"><span class="kpi-label">Listas para cargar</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div></div>
               <div class="kpi-mid"><span class="kpi-value" id="ocrStatGreen" style="color:var(--green-text)">84</span><span class="trend-pill trend-up">Cuadradas</span></div>
               <div class="kpi-foot">Sin errores de suma ni RIF</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-top"><span class="kpi-label">Por revisar</span><span class="kpi-icon">⚠️</span></div>
+              <div class="kpi-top"><span class="kpi-label">Por revisar</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div></div>
               <div class="kpi-mid"><span class="kpi-value" id="ocrStatAmber" style="color:var(--amber-text)">12</span><span class="trend-pill trend-warn">Corregir</span></div>
               <div class="kpi-foot">Foto borrosa o prov. nuevo</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-top"><span class="kpi-label">Bloqueadas</span><span class="kpi-icon">⛔</span></div>
+              <div class="kpi-top"><span class="kpi-label">Bloqueadas</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></div></div>
               <div class="kpi-mid"><span class="kpi-value" id="ocrStatRed" style="color:var(--red-text)">4</span><span class="trend-pill trend-down">Protegido</span></div>
               <div class="kpi-foot">Duplicadas o de otro RIF</div>
             </div>
@@ -1610,9 +1630,9 @@
               </div>
               <div class="filter-tabs" style="margin-bottom:14px;">
                 <button class="filter-tab active" onclick="filterOcr('all', this)">Todas</button>
-                <button class="filter-tab" onclick="filterOcr('green', this)">🟢 Listas</button>
-                <button class="filter-tab" onclick="filterOcr('amber', this)">🟡 Revisar</button>
-                <button class="filter-tab" onclick="filterOcr('red', this)">🔴 Bloqueadas</button>
+                <button class="filter-tab" onclick="filterOcr('green', this)"><span class="sdot sdot-green"></span> Listas</button>
+                <button class="filter-tab" onclick="filterOcr('amber', this)"><span class="sdot sdot-amber"></span> Revisar</button>
+                <button class="filter-tab" onclick="filterOcr('red', this)"><span class="sdot sdot-red"></span> Bloqueadas</button>
               </div>
               <div class="table-wrap desktop-table-only">
                 <table>
@@ -1639,7 +1659,7 @@
                   <div class="card-title">Detalle de la Factura</div>
                   <div class="card-sub">Verifica los datos leídos antes de aprobar</div>
                 </div>
-                <span class="status-pill st-green" id="inspBadge">🟢 Lista</span>
+                <span class="status-pill st-green" id="inspBadge"><span class="sdot sdot-green"></span> Lista</span>
               </div>
 
               <div class="invoice-paper" id="inspPaper"></div>
@@ -1665,7 +1685,7 @@
               <div id="inspAlertBox" style="margin-top:12px;font-size:12.5px;padding:10px 12px;border-radius:10px;background:var(--surface-muted);color:var(--text-secondary);line-height:1.4;"></div>
 
               <div style="display:flex;gap:8px;margin-top:14px;">
-                <button class="btn btn-primary" style="flex:1;" onclick="approveCurrentInvoice()">✓ Guardar y Aprobar</button>
+                <button class="btn btn-primary" style="flex:1;" onclick="approveCurrentInvoice()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Guardar y Aprobar</button>
                 <button class="btn" onclick="discardCurrentInvoice()">Excluir</button>
               </div>
             </div>
@@ -1684,8 +1704,8 @@
           <!-- Mobile Chat Switcher -->
           <div class="chat-mobile-selector">
             <div class="scope-switch">
-              <button id="mScopeGlobalBtn" class="active" onclick="setChatScope('global')">🌐 Todas las empresas</button>
-              <button id="mScopeCompanyBtn" onclick="setChatScope('company')">🏢 Una empresa</button>
+              <button id="mScopeGlobalBtn" class="active" onclick="setChatScope('global')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Todas las empresas</button>
+              <button id="mScopeCompanyBtn" onclick="setChatScope('company')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg> Una empresa</button>
             </div>
             <select id="mChatCompanySelect" class="pill-select" style="display:none;width:100%;" onchange="setChatScope('company', this.value)"></select>
           </div>
@@ -1693,8 +1713,8 @@
           <div class="chat-layout">
             <div class="chat-sidebar">
               <div class="scope-switch">
-                <button id="scopeGlobalBtn" class="active" onclick="setChatScope('global')">🌐 Todas</button>
-                <button id="scopeCompanyBtn" onclick="setChatScope('company')">🏢 Por Empresa</button>
+                <button id="scopeGlobalBtn" class="active" onclick="setChatScope('global')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Todas</button>
+                <button id="scopeCompanyBtn" onclick="setChatScope('company')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg> Por Empresa</button>
               </div>
               <div style="font-size:11px;color:var(--text-muted);font-weight:700;padding:0 4px;" id="chatListLabel">ESPACIO GENERAL</div>
               <div id="chatRoomsList" style="display:flex;flex-direction:column;gap:4px;overflow-y:auto;max-height:460px;"></div>
@@ -1703,7 +1723,7 @@
             <div class="chat-main">
               <div class="chat-header">
                 <div style="min-width:0;">
-                  <div style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="chatActiveTitle">🌐 Asistente de Todo el Despacho</div>
+                  <div style="font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="chatActiveTitle">Asistente de Todo el Despacho</div>
                   <div style="font-size:12px;color:var(--text-secondary);" id="chatActiveSub">Consulta vencimientos, montos de impuestos y pendientes</div>
                 </div>
                 <button class="btn btn-sm" onclick="clearChat()">Limpiar</button>
@@ -1728,9 +1748,9 @@
               <p class="page-subtitle">Tus libros de compra/venta se llenan solos. Descarga los archivos listos para subir al portal del SENIAT y BANAVIH.</p>
             </div>
             <div class="header-actions">
-              <button class="btn btn-dark" onclick="downloadSeniatTxt()">⬇ Archivo Ret. IVA</button>
-              <button class="btn btn-soft" onclick="downloadIslrXml()">⬇ Archivo ISLR</button>
-              <button class="btn btn-primary" onclick="downloadFaovTxt()">⬇ Archivo FAOV</button>
+              <button class="btn btn-dark" onclick="downloadSeniatTxt()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Archivo Ret. IVA</button>
+              <button class="btn btn-soft" onclick="downloadIslrXml()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Archivo ISLR</button>
+              <button class="btn btn-primary" onclick="downloadFaovTxt()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Archivo FAOV</button>
             </div>
           </div>
 
@@ -1741,7 +1761,7 @@
                   <div class="card-title">Resumen para Declarar IVA (Forma 30)</div>
                   <div class="card-sub" id="forma30Company">Inversiones El Llano, C.A. · Diciembre 2026</div>
                 </div>
-                <span class="status-pill st-green">✓ Cuadrado</span>
+                <span class="status-pill st-green"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Cuadrado</span>
               </div>
               <div class="table-wrap desktop-table-only">
                 <table>
@@ -1828,37 +1848,37 @@
             </div>
             <div class="header-actions">
               <button class="btn btn-soft" onclick="openDocPreview('expediente_sudeban')">Paquete Bancario 010.25</button>
-              <button class="btn btn-primary" onclick="runSudebanAudit()">⚡ Auditar Cruce Bancario</button>
+              <button class="btn btn-primary" onclick="runSudebanAudit()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Auditar Cruce Bancario</button>
             </div>
           </div>
 
           <div class="filter-tabs">
-            <button class="filter-tab active" onclick="switchShieldTab('cruce', this)">🛡️ Cruce Bancos vs. Ventas</button>
-            <button class="filter-tab" onclick="switchShieldTab('spe', this)">🌡️ Umbrales Especiales</button>
-            <button class="filter-tab" onclick="switchShieldTab('diap', this)">💎 Patrimonio DIAP y Cripto</button>
-            <button class="filter-tab" onclick="switchShieldTab('sudeban', this)">🏛️ Bancos 010.25 y RIF</button>
+            <button class="filter-tab active" onclick="switchShieldTab('cruce', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Cruce Bancos vs. Ventas</button>
+            <button class="filter-tab" onclick="switchShieldTab('spe', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg> Umbrales Especiales</button>
+            <button class="filter-tab" onclick="switchShieldTab('diap', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M2 9h20"/></svg> Patrimonio DIAP y Cripto</button>
+            <button class="filter-tab" onclick="switchShieldTab('sudeban', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Bancos 010.25 y RIF</button>
           </div>
 
           <!-- TAB 1: CRUCE SENIAT-SUDEBAN -->
           <div id="shieldTabCruce" style="display:flex;flex-direction:column;gap:14px;">
             <div class="kpi-grid">
               <div class="kpi-card">
-                <div class="kpi-top"><span class="kpi-label">Recibido en Bancos</span><span class="kpi-icon">🏦</span></div>
+                <div class="kpi-top"><span class="kpi-label">Recibido en Bancos</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div></div>
                 <div class="kpi-mid"><span class="kpi-value">Bs. 4.583.657</span><span class="trend-pill trend-up">Pago Móvil + Transf.</span></div>
                 <div class="kpi-foot">Banesco, Mercantil, R4, BDV</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-top"><span class="kpi-label">Ventas Facturadas</span><span class="kpi-icon">🧾</span></div>
+                <div class="kpi-top"><span class="kpi-label">Ventas Facturadas</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></div></div>
                 <div class="kpi-mid"><span class="kpi-value">Bs. 4.440.857</span><span class="trend-pill trend-up">96,9 % cubierto</span></div>
                 <div class="kpi-foot">Libro de Ventas Dic 2026</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-top"><span class="kpi-label">Diferencia por Justificar</span><span class="kpi-icon">⚠️</span></div>
+                <div class="kpi-top"><span class="kpi-label">Diferencia por Justificar</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div></div>
                 <div class="kpi-mid"><span class="kpi-value" style="color:var(--amber-text)" id="cruceDiffVal">Bs. 142.800</span><span class="trend-pill trend-warn" id="cruceDiffBadge">3 alertas</span></div>
                 <div class="kpi-foot">Evita citación SENIAT–SUDEBAN</div>
               </div>
               <div class="kpi-card">
-                <div class="kpi-top"><span class="kpi-label">Cuentas de Terceros</span><span class="kpi-icon">🚫</span></div>
+                <div class="kpi-top"><span class="kpi-label">Cuentas de Terceros</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg></div></div>
                 <div class="kpi-mid"><span class="kpi-value" style="color:var(--red-text)" id="thirdPartyCount">1 alerta</span><span class="trend-pill trend-down">Corregir</span></div>
                 <div class="kpi-foot">Pagos a cuenta personal de socio</div>
               </div>
@@ -1964,10 +1984,10 @@
                   Las máquinas fiscales ya son opcionales y los talonarios de papel quedan <strong>solo para contingencias</strong> (cortes eléctricos o fallas de internet), con obligación de <strong>transmitirlos en PDF al día siguiente</strong>.
                 </div>
               </div>
-              <button class="btn btn-soft btn-sm" onclick="registerContingencyPaper()">⚡ Registrar factura en papel (Contingencia 24h)</button>
+              <button class="btn btn-soft btn-sm" onclick="registerContingencyPaper()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Registrar factura en papel (Contingencia 24h)</button>
             </div>
             <div id="contingencyAlertStrip" style="margin-top:12px;padding:11px 14px;border-radius:12px;background:#FEF5E4;border:1px solid #F6D59A;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;">
-              <div><strong>⚠️ 1 factura de contingencia en papel emitida hoy (Talonario #00412)</strong> — Tienes hasta mañana para transmitir el PDF al SENIAT.</div>
+              <div><strong>Alerta: 1 factura de contingencia en papel emitida hoy (Talonario #00412)</strong> — Tienes hasta mañana para transmitir el PDF al SENIAT.</div>
               <button class="btn btn-primary btn-sm" onclick="transmitContingencyNow()">Transmitir PDF ahora</button>
             </div>
           </div>
@@ -2027,7 +2047,7 @@
               </div>
 
               <button class="btn btn-primary" style="width:100%;margin-bottom:14px;" onclick="issueDemoDigitalInvoice()">
-                ✓ Emitir Documento Digital Oficial
+                <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Emitir Documento Digital Oficial
               </button>
 
               <div class="digital-invoice-card" id="digitalInvoicePreview"></div>
@@ -2081,8 +2101,8 @@
           </div>
 
           <div class="filter-tabs">
-            <button class="filter-tab active" onclick="switchAccTab('eeff', this)">📊 Estados Financieros VEN-NIF</button>
-            <button class="filter-tab" onclick="switchAccTab('deliverables', this)">🏛️ Entregables CPC (Bancos y Registro)</button>
+            <button class="filter-tab active" onclick="switchAccTab('eeff', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Estados Financieros VEN-NIF</button>
+            <button class="filter-tab" onclick="switchAccTab('deliverables', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg> Entregables CPC (Bancos y Registro)</button>
           </div>
 
           <div id="accTabEeff" class="grid-2">
@@ -2197,14 +2217,14 @@
               <p class="page-subtitle">Cálculo automático de Salario Integral, Garantía Trimestral vs. Retroactivo (Art. 142), intereses BCV, vacaciones, utilidades y liquidación</p>
             </div>
             <div class="header-actions">
-              <button class="btn btn-soft" onclick="downloadFaovTxt()">⬇ Archivo FAOV</button>
+              <button class="btn btn-soft" onclick="downloadFaovTxt()"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Archivo FAOV</button>
               <button class="btn btn-primary" onclick="openDocPreview('liquidacion')">Imprimir Finiquito</button>
             </div>
           </div>
 
           <div class="filter-tabs">
-            <button class="filter-tab active" onclick="switchPayrollTab('calc', this)">🧮 Calculadora Prestaciones y Liquidación</button>
-            <button class="filter-tab" onclick="switchPayrollTab('roster', this)">👥 Nómina del Mes y Recibos</button>
+            <button class="filter-tab active" onclick="switchPayrollTab('calc', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8" y2="10.01"/><line x1="12" y1="10" x2="12" y2="10.01"/><line x1="16" y1="10" x2="16" y2="10.01"/><line x1="8" y1="14" x2="8" y2="14.01"/><line x1="12" y1="14" x2="12" y2="14.01"/><line x1="16" y1="14" x2="16" y2="14.01"/></svg> Calculadora Prestaciones y Liquidación</button>
+            <button class="filter-tab" onclick="switchPayrollTab('roster', this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Nómina del Mes y Recibos</button>
           </div>
 
           <!-- Tab 1: Interactive LOTTT Prestaciones & Liquidación Calculator -->
@@ -2301,22 +2321,63 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 9: BANCOS Y PARAFISCALES ==================== -->
+        <!-- ==================== VIEW 9: BANCA CONECTADA Y PARAFISCALES ==================== -->
         <section class="view" id="view-banks">
           <div class="page-header">
             <div>
-              <h1 class="page-title">Bancos y Aportes Parafiscales</h1>
-              <p class="page-subtitle">Conciliación bancaria asistida + aportes patronales (Ley de Pensiones 9 %, IVSS, FAOV, INCES y Alcaldía)</p>
+              <h1 class="page-title">Banca Conectada y Parafiscales</h1>
+              <p class="page-subtitle">Conciliación automática de Pago Móvil y C2P en cuentas jurídicas + aportes laborales vigentes 2026–2027</p>
             </div>
-            <button class="btn btn-primary" onclick="autoReconcileAll()">⚡ Conciliar bancos en 1 clic</button>
+            <div class="header-actions">
+              <button class="btn btn-soft" onclick="syncConnectedBanks()">Sincronizar Bancos</button>
+              <button class="btn btn-primary" onclick="autoReconcileAll()">Conciliar todo en 1 clic</button>
+            </div>
+          </div>
+
+          <!-- Bancos Conectados Automáticos -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Cuentas Jurídicas Conectadas (Sin capturas falsas ni pagos huérfanos)</div>
+                <div class="card-sub">Valida referencias únicas al instante, enlaza cada cobro a su factura y evita doble uso de comprobantes</div>
+              </div>
+              <span class="status-pill st-green"><span class="sdot sdot-green"></span>5 bancos activos</span>
+            </div>
+            <div class="bank-chip-grid">
+              <div class="bank-chip">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:13px;">Banco R4</strong><span class="sdot sdot-green"></span></div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">R4 Conecta · Cobro Móvil</div>
+                <div style="font-size:11px;color:var(--green-text);font-weight:700;">Conciliación en vivo</div>
+              </div>
+              <div class="bank-chip">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:13px;">Banesco</strong><span class="sdot sdot-green"></span></div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">Consulta ref. + Vuelto PM</div>
+                <div style="font-size:11px;color:var(--green-text);font-weight:700;">Sincronizado hace 2 min</div>
+              </div>
+              <div class="bank-chip">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:13px;">Mercantil</strong><span class="sdot sdot-green"></span></div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">Cobro C2P + Transf.</div>
+                <div style="font-size:11px;color:var(--green-text);font-weight:700;">Sincronizado hace 4 min</div>
+              </div>
+              <div class="bank-chip">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:13px;">Banco de Vzla</strong><span class="sdot sdot-green"></span></div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">Pago Móvil Jurídico</div>
+                <div style="font-size:11px;color:var(--green-text);font-weight:700;">Sincronizado hace 5 min</div>
+              </div>
+              <div class="bank-chip">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:13px;">BNC</strong><span class="sdot sdot-amber"></span></div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">Validación Token</div>
+                <div style="font-size:11px;color:var(--amber-text);font-weight:700;">2 mov. por cruzar</div>
+              </div>
+            </div>
           </div>
 
           <div class="grid-2">
             <div class="card">
               <div class="card-head">
                 <div>
-                  <div class="card-title">Movimientos Bancarios</div>
-                  <div class="card-sub">Banesco, Mercantil, Banco R4 y Zelle USD</div>
+                  <div class="card-title">Consola de Conciliación Bancaria</div>
+                  <div class="card-sub">Emparejamiento automático contra facturas de venta y compra</div>
                 </div>
               </div>
               <div class="table-wrap desktop-table-only">
@@ -2326,10 +2387,6 @@
                 </table>
               </div>
               <div class="mobile-cards" id="bankReconcileMobile"></div>
-              <div style="margin-top:14px;padding:12px;border-radius:14px;background:var(--surface-muted);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;">
-                <div><strong>Banca Conectada Automática:</strong> Banco R4 · Banesco · Mercantil · BDV · BNC</div>
-                <button class="btn btn-sm btn-soft" onclick="syncConnectedBanks()">🔄 Sincronizar Pagos Móviles</button>
-              </div>
             </div>
 
             <div class="card">
@@ -2368,22 +2425,22 @@
 
           <div class="kpi-grid">
             <div class="kpi-card">
-              <div class="kpi-top"><span class="kpi-label">IVA estimado</span><span class="kpi-icon">🧾</span></div>
+              <div class="kpi-top"><span class="kpi-label">IVA estimado</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></div></div>
               <div class="kpi-mid"><span class="kpi-value">$932,17</span><span class="trend-pill trend-warn">18/12</span></div>
               <div class="kpi-foot">Bs. 48.920,40 a tasa BCV</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-top"><span class="kpi-label">Retenciones</span><span class="kpi-icon">🏛️</span></div>
+              <div class="kpi-top"><span class="kpi-label">Retenciones</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></div></div>
               <div class="kpi-mid"><span class="kpi-value">$614,50</span><span class="trend-pill trend-up">Listo</span></div>
               <div class="kpi-foot">18 comprobantes emitidos</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-top"><span class="kpi-label">Facturas enviadas</span><span class="kpi-icon">☁️</span></div>
+              <div class="kpi-top"><span class="kpi-label">Facturas enviadas</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></div></div>
               <div class="kpi-mid"><span class="kpi-value">68 / 68</span><span class="trend-pill trend-up">Al día</span></div>
               <div class="kpi-foot">Recibidas por tu contadora</div>
             </div>
             <div class="kpi-card">
-              <div class="kpi-top"><span class="kpi-label">Solvencias</span><span class="kpi-icon">🛡️</span></div>
+              <div class="kpi-top"><span class="kpi-label">Solvencias</span><div class="kpi-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div></div>
               <div class="kpi-mid"><span class="kpi-value">5 / 5</span><span class="trend-pill trend-up">Vigentes</span></div>
               <div class="kpi-foot">RIF, IVSS, FAOV, Alcaldía</div>
             </div>
@@ -2399,15 +2456,15 @@
               <div class="card-title" style="margin-bottom:10px;">Mis Documentos y Planillas</div>
               <div style="display:flex;flex-direction:column;gap:8px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface-muted);border-radius:12px;font-size:13px;gap:8px;">
-                  <span>📄 Planilla IVA y Recibo (Nov)</span>
+                  <span style="display:inline-flex;align-items:center;gap:8px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> Planilla IVA y Recibo (Nov)</span>
                   <button class="btn btn-sm" onclick="showToast('Descargando Planilla_IVA_Nov2026.pdf')">PDF</button>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface-muted);border-radius:12px;font-size:13px;gap:8px;">
-                  <span>📊 Estados Financieros 2026</span>
+                  <span style="display:inline-flex;align-items:center;gap:8px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Estados Financieros 2026</span>
                   <button class="btn btn-sm" onclick="showToast('Descargando Estados_Financieros.pdf')">PDF</button>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surface-muted);border-radius:12px;font-size:13px;gap:8px;">
-                  <span>🛡️ RIF Digital y Solvencias</span>
+                  <span style="display:inline-flex;align-items:center;gap:8px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> RIF Digital y Solvencias</span>
                   <button class="btn btn-sm" onclick="showToast('Descargando Solvencias_2026.pdf')">PDF</button>
                 </div>
               </div>
@@ -2487,7 +2544,7 @@
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <h3 style="font-size:17px;font-weight:800;">Conectar Facturación Digital</h3>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="closeConnectModal()">✕</button>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="closeConnectModal()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;line-height:1.45;">
         Vincula la empresa con su imprenta digital autorizada. Solo necesitas elegir el proveedor e ingresar la clave de conexión que te entrega la imprenta.
@@ -2521,13 +2578,13 @@
     <div class="modal-box" style="max-width:600px;max-height:88dvh;overflow-y:auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <h3 style="font-size:16px;font-weight:800;" id="docPreviewTitle">Vista Previa del Documento</h3>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="closeDocPreview()">✕</button>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="closeDocPreview()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div id="docPreviewBody" style="background:#FFFDF9;border:1px solid var(--border-strong);border-radius:14px;padding:18px;font-size:13px;line-height:1.55;"></div>
       <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
         <button class="btn" style="flex:1;" onclick="closeDocPreview()">Cerrar</button>
         <button class="btn btn-soft" style="flex:1;" onclick="showToast('Documento enviado por WhatsApp al cliente.')">Enviar al Cliente</button>
-        <button class="btn btn-primary" style="flex:1;" onclick="window.print()">🖨️ Imprimir / PDF</button>
+        <button class="btn btn-primary" style="flex:1;" onclick="window.print()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Imprimir / PDF</button>
       </div>
     </div>
   </div>
@@ -2553,12 +2610,12 @@
     let ocrInvoices = [
       { id: 1, status: 'green', date: '18/12/2026', vendor: 'Droguería Nena, C.A.', rif: 'J-00012456-8', fac: '00048291', ctrl: '00-01948210', account: '5.1.01 Compras de Mercancía Gravada', exento: 4200.00, base: 38500.00, iva: 6160.00, retIva: 4620.00, note: 'Montos cuadrados al céntimo · Tasa BCV 52,48 aplicada · Proveedor habitual.' },
       { id: 2, status: 'green', date: '17/12/2026', vendor: 'Alimentos Polar Comercial, C.A.', rif: 'J-00041312-6', fac: '00192844', ctrl: '00-08821045', account: '5.1.01 Compras de Mercancía Gravada', exento: 11500.00, base: 24000.00, iva: 3840.00, retIva: 2880.00, note: 'Factura digital verificada · Cuadre exacto.' },
-      { id: 3, status: 'amber', date: '16/12/2026', vendor: 'Servicios Eléctricos Lara, C.A.', rif: 'J-40192837-1', fac: '00001842', ctrl: '00-0041?82', account: '6.1.15 Mantenimiento y Repuestos', exento: 0.00, base: 12400.00, iva: 1984.00, retIva: 1488.00, note: '⚠️ Un dígito del Nro. de Control se ve borroso (00-0041?82). Corrígelo arriba y dale a Aprobar.' },
-      { id: 4, status: 'amber', date: '15/12/2026', vendor: 'Transportes Rápidos Vzla, C.A.', rif: 'J-50281920-4', fac: '00007219', ctrl: '00-00192831', account: '6.1.08 Fletes y Transporte', exento: 0.00, base: 8500.00, iva: 1360.00, retIva: 1020.00, note: '⚠️ Proveedor nuevo: confirma la cuenta contable sugerida antes de cargarlo.' },
+      { id: 3, status: 'amber', date: '16/12/2026', vendor: 'Servicios Eléctricos Lara, C.A.', rif: 'J-40192837-1', fac: '00001842', ctrl: '00-0041?82', account: '6.1.15 Mantenimiento y Repuestos', exento: 0.00, base: 12400.00, iva: 1984.00, retIva: 1488.00, note: 'Atención: Un dígito del Nro. de Control se ve borroso (00-0041?82). Corrígelo arriba y dale a Aprobar.' },
+      { id: 4, status: 'amber', date: '15/12/2026', vendor: 'Transportes Rápidos Vzla, C.A.', rif: 'J-50281920-4', fac: '00007219', ctrl: '00-00192831', account: '6.1.08 Fletes y Transporte', exento: 0.00, base: 8500.00, iva: 1360.00, retIva: 1020.00, note: 'Atención — Proveedor nuevo: confirma la cuenta contable sugerida antes de cargarlo.' },
       { id: 5, status: 'green', date: '14/12/2026', vendor: 'NetUno / Telecomunicaciones, C.A.', rif: 'J-30108335-0', fac: '00894122', ctrl: '00-11294810', account: '6.1.04 Servicios Básicos y Telecom', exento: 0.00, base: 4600.00, iva: 736.00, retIva: 552.00, note: 'Factura mensual recurrente reconocida automáticamente.' },
-      { id: 6, status: 'red', date: '12/12/2026', vendor: 'Droguería Nena, C.A.', rif: 'J-00012456-8', fac: '00047910', ctrl: '00-01941002', account: '5.1.01 Compras de Mercancía Gravada', exento: 0.00, base: 19200.00, iva: 3072.00, retIva: 2304.00, note: '⛔ DUPLICADA: Esta factura ya estaba cargada desde el 13/12/2026. Bloqueada para evitar errores.' },
+      { id: 6, status: 'red', date: '12/12/2026', vendor: 'Droguería Nena, C.A.', rif: 'J-00012456-8', fac: '00047910', ctrl: '00-01941002', account: '5.1.01 Compras de Mercancía Gravada', exento: 0.00, base: 19200.00, iva: 3072.00, retIva: 2304.00, note: 'BLOQUEADA (Duplicada): Esta factura ya estaba cargada desde el 13/12/2026. Bloqueada para evitar errores.' },
       { id: 7, status: 'green', date: '11/12/2026', vendor: 'Insumos Médicos Portuguesa, C.A.', rif: 'J-40619284-3', fac: '00003190', ctrl: '00-00819201', account: '5.1.01 Compras de Mercancía Gravada', exento: 6400.00, base: 15800.00, iva: 2528.00, retIva: 1896.00, note: 'Base exenta (medicamentos) separada de la gravada automáticamente.' },
-      { id: 8, status: 'red', date: '10/12/2026', vendor: 'Papelería Moderna, C.A.', rif: 'J-31092811-2', fac: '00011290', ctrl: '00-00551920', account: '6.1.20 Papelería e Insumos', exento: 0.00, base: 3100.00, iva: 496.00, retIva: 372.00, note: '⛔ RIF DISTINTO: Esta factura pertenece a Inversiones El Llano, no a Farmacia Central.' },
+      { id: 8, status: 'red', date: '10/12/2026', vendor: 'Papelería Moderna, C.A.', rif: 'J-31092811-2', fac: '00011290', ctrl: '00-00551920', account: '6.1.20 Papelería e Insumos', exento: 0.00, base: 3100.00, iva: 496.00, retIva: 372.00, note: 'BLOQUEADA (RIF distinto): Esta factura pertenece a Inversiones El Llano, no a Farmacia Central.' },
     ];
 
     let batchCounts = { total: 100, green: 84, amber: 12, red: 4 };
@@ -2806,7 +2863,7 @@
             <div><div class="m-kv-label">Facturación</div><div class="m-kv-val">${c.digitalActive ? 'Digital activa' : 'Pendiente'}</div></div>
           </div>
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-sm" style="flex:1;" onclick="enterCompany('${c.id}','chat')">💬 Preguntar IA</button>
+            <button class="btn btn-sm" style="flex:1;" onclick="enterCompany('${c.id}','chat')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Preguntar IA</button>
             <button class="btn btn-sm btn-primary" style="flex:1;" onclick="enterCompany('${c.id}','declarations')">Declarar</button>
           </div>
         </div>
@@ -2832,7 +2889,7 @@
         if (current >= count) {
           current = count;
           clearInterval(timer);
-          lbl.textContent = '✓ Listas para revisar y confirmar';
+          lbl.textContent = 'Listas para revisar y confirmar';
           cnt.textContent = `${count} / ${count}`;
           fill.style.width = '100%';
           batchCounts = { total: count, green: Math.round(count * 0.84), amber: Math.round(count * 0.12), red: count - Math.round(count * 0.84) - Math.round(count * 0.12) };
@@ -2873,9 +2930,9 @@
     function renderOcrTable() {
       const list = currentOcrFilter === 'all' ? ocrInvoices : ocrInvoices.filter(x => x.status === currentOcrFilter);
       const badgeMap = {
-        green: '<span class="status-pill st-green">🟢 Lista</span>',
-        amber: '<span class="status-pill st-amber">🟡 Revisar</span>',
-        red: '<span class="status-pill st-red">🔴 Bloq.</span>',
+        green: '<span class="status-pill st-green"><span class="sdot sdot-green"></span> Lista</span>',
+        amber: '<span class="status-pill st-amber"><span class="sdot sdot-amber"></span> Revisar</span>',
+        red: '<span class="status-pill st-red"><span class="sdot sdot-red"></span> Bloq.</span>',
       };
 
       document.getElementById('ocrTableBody').innerHTML = list.map(inv => `
@@ -2919,10 +2976,10 @@
     function renderInspector() {
       const inv = ocrInvoices.find(x => x.id === selectedOcrId) || ocrInvoices[0];
       if (!inv) return;
-      const bMap = { green: ['st-green', '🟢 Lista'], amber: ['st-amber', '🟡 Revisar'], red: ['st-red', '🔴 Bloqueada'] };
+      const bMap = { green: ['st-green', '<span class="sdot sdot-green"></span> Lista'], amber: ['st-amber', '<span class="sdot sdot-amber"></span> Revisar'], red: ['st-red', '<span class="sdot sdot-red"></span> Bloqueada'] };
       const badge = document.getElementById('inspBadge');
       badge.className = 'status-pill ' + bMap[inv.status][0];
-      badge.textContent = bMap[inv.status][1];
+      badge.innerHTML = bMap[inv.status][1];
 
       document.getElementById('inspPaper').innerHTML = `
         <div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #CCC;padding-bottom:8px;margin-bottom:8px;flex-wrap:wrap;">
@@ -2963,7 +3020,7 @@
       inv.retIva = +(inv.iva * 0.75).toFixed(2);
       inv.account = document.getElementById('inspCuenta').value;
       inv.status = 'green';
-      inv.note = '✓ Aprobada por la contadora y lista para cargar al libro.';
+      inv.note = 'Aprobada por la contadora y lista para cargar al libro.';
       if (wasAmber) { batchCounts.amber = Math.max(0, batchCounts.amber - 1); batchCounts.green++; }
       if (wasRed) { batchCounts.red = Math.max(0, batchCounts.red - 1); batchCounts.green++; }
       updateOcrStats();
@@ -2994,7 +3051,7 @@
       updateOcrStats();
       renderDashboard();
       renderDeclarations();
-      showToast(`✅ ¡${loaded} facturas cargadas al Libro de Compras y listas para declarar!`);
+      showToast(`Listo: ${loaded} facturas cargadas al Libro de Compras y listas para declarar!`);
     }
 
     function resetOcrDemo() {
@@ -3010,7 +3067,7 @@
         <tr>
           <td><div style="font-weight:700;">${c.name}</div><div style="font-size:11.5px;color:var(--text-muted);">${c.rif}</div></td>
           <td>${c.digitalProvider}</td>
-          <td><span class="status-pill ${c.digitalActive ? 'st-green' : 'st-amber'}">${c.digitalActive ? '● Conectada' : '○ Pendiente'}</span></td>
+          <td><span class="status-pill ${c.digitalActive ? 'st-green' : 'st-amber'}">${c.digitalActive ? '<span class="sdot sdot-green"></span> Conectada' : '<span class="sdot sdot-amber"></span> Pendiente'}</span></td>
           <td><button class="btn btn-sm ${c.digitalActive ? '' : 'btn-soft'}" onclick="openConnectModal('${c.id}')">${c.digitalActive ? 'Ajustar' : 'Conectar'}</button></td>
         </tr>
       `).join('');
@@ -3049,7 +3106,7 @@
             <div style="font-weight:800;font-size:15px;">${comp.name}</div>
             <div style="font-size:12px;color:var(--text-muted);">RIF ${comp.rif} · Imprenta: ${comp.digitalActive ? comp.digitalProvider : 'The Factory HKA'}</div>
           </div>
-          <span class="inv-seal">✓ Timbrada SENIAT</span>
+          <span class="inv-seal"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Timbrada SENIAT</span>
         </div>
         <div class="inv-divider"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;background:var(--surface-muted);padding:10px;border-radius:12px;">
@@ -3076,7 +3133,7 @@
       lastIssuedNumber = String(parseInt(lastIssuedNumber, 10) + 1).padStart(7, '0');
       lastIssuedCtrl = '00-' + Math.floor(10000000 + Math.random() * 89999999);
       renderDigitalInvoicePreview();
-      showToast(`✓ Factura #${lastIssuedNumber} emitida (Control ${lastIssuedCtrl}) y sumada automáticamente al Libro de Ventas.`);
+      showToast(`Factura #${lastIssuedNumber} emitida (Control ${lastIssuedCtrl}) y sumada automáticamente al Libro de Ventas.`);
     }
 
     function openConnectModal(compId = null) {
@@ -3097,14 +3154,14 @@
       closeConnectModal();
       renderInvoicingSection();
       renderDashboardTable();
-      showToast(`✓ ${comp.name} quedó conectada con ${prov}. Ya puede emitir facturas digitales.`);
+      showToast(`${comp.name} quedó conectada con ${prov}. Ya puede emitir facturas digitales.`);
     }
 
     // ==================== ASISTENTE CONTABLE IA ====================
     let chatScope = 'global';
     let chatCompanyId = 'c1';
     const chatHistories = {
-      global: [{ role: 'ai', text: 'Hola María 👋 Soy tu <strong>Asistente Contable</strong>. Puedo revisar todas tus empresas a la vez o entrar a los datos de una sola empresa. ¿Qué revisamos hoy?', cites: ['8 empresas al día', 'BCV Bs. 52,48'] }]
+      global: [{ role: 'ai', text: 'Hola María. Soy tu <strong>Asistente Contable</strong>. Puedo revisar todas tus empresas a la vez o entrar a los datos de una sola empresa. ¿Qué revisamos hoy?', cites: ['8 empresas al día', 'BCV Bs. 52,48'] }]
     };
 
     function setChatScope(scope, compId = null) {
@@ -3128,13 +3185,13 @@
         lbl.textContent = 'TODAS LAS EMPRESAS';
         list.innerHTML = `
           <button class="chat-room-btn active">
-            <strong style="font-size:13px;">🌐 Todo el Despacho (8)</strong>
+            <strong style="font-size:13px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Todo el Despacho (8)</strong>
             <span style="font-size:11.5px;color:var(--text-secondary);">Vencimientos, comparativos y alertas</span>
           </button>
           <div style="margin-top:8px;font-size:11px;color:var(--text-muted);padding:0 6px;">Abrir chat de una empresa:</div>
           ${companies.slice(0, 5).map(c => `
             <button class="chat-room-btn" onclick="setChatScope('company','${c.id}')">
-              <strong style="font-size:12.5px;">🏢 ${c.name}</strong>
+              <strong style="font-size:12.5px;"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg> ${c.name}</strong>
               <span style="font-size:11px;color:var(--text-muted);">${c.rif}</span>
             </button>
           `).join('')}
@@ -3164,7 +3221,7 @@
       }
 
       if (chatScope === 'global') {
-        document.getElementById('chatActiveTitle').textContent = '🌐 Asistente de Todo el Despacho';
+        document.getElementById('chatActiveTitle').textContent = 'Asistente de Todo el Despacho';
         document.getElementById('chatActiveSub').textContent = '8 empresas conectadas en tiempo real';
         document.getElementById('chatPrompts').innerHTML = [
           '¿Qué empresas vencen esta semana?',
@@ -3173,7 +3230,7 @@
           '¿Qué cambió con el SENIAT en dic 2026?'
         ].map(p => `<button class="prompt-chip" onclick="quickPrompt('${p}')">${p}</button>`).join('');
       } else {
-        document.getElementById('chatActiveTitle').textContent = `🏢 ${comp.name}`;
+        document.getElementById('chatActiveTitle').textContent = comp.name;
         document.getElementById('chatActiveSub').textContent = `${comp.rif} · ${comp.type === 'SPE' ? 'Contribuyente Especial' : 'Ordinario'}`;
         document.getElementById('chatPrompts').innerHTML = [
           '¿Cuánto paga de IVA este mes?',
@@ -3188,7 +3245,7 @@
         <div class="msg ${m.role}">
           <div>${m.text}</div>
           ${m.card ? `<div class="msg-card">${m.card}</div>` : ''}
-          ${m.cites ? `<div>${m.cites.map(c => `<span class="msg-cite">📎 ${c}</span>`).join('')}</div>` : ''}
+          ${m.cites ? `<div>${m.cites.map(c => `<span class="msg-cite"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg> ${c}</span>`).join('')}</div>` : ''}
         </div>
       `).join('');
       box.scrollTop = box.scrollHeight;
@@ -3218,7 +3275,7 @@
           return {
             role: 'ai',
             text: 'Analicé el <strong>Cruce Bancario SENIAT–SUDEBAN</strong> de tus 8 empresas en diciembre:',
-            card: '• ⚠️ <strong>Inversiones El Llano</strong>: Bs. 142.800 recibidos en Banesco/R4 aún sin factura o acta de respaldo.<br/>• 🔴 <strong>Farmacia Central</strong>: se detectaron 2 cobros de clientes enviados a la cuenta personal de un socio (alto riesgo de citación).<br/>• 🟡 <strong>Ferretería Industrial</strong>: movimiento P2P/USDT de $1.850 pendiente de soporte contable.',
+            card: '• <strong>[Alerta] Inversiones El Llano</strong>: Bs. 142.800 recibidos en Banesco/R4 aún sin factura o acta de respaldo.<br/>• <strong>[Riesgo alto] Farmacia Central</strong>: se detectaron 2 cobros de clientes enviados a la cuenta personal de un socio (alto riesgo de citación).<br/>• <strong>[Revisar] Ferretería Industrial</strong>: movimiento P2P/USDT de $1.850 pendiente de soporte contable.',
             cites: ['Escudo SENIAT–SUDEBAN', 'Art. 134 COT']
           };
         }
@@ -3226,7 +3283,7 @@
           return {
             role: 'ai',
             text: 'Según los nuevos umbrales en <strong>veces el Euro BCV (SNAT/2026/00099)</strong>:',
-            card: '• ⚠️ <strong>Distribuidora Los Llanos</strong> (Ordinario) va por el <strong>86 %</strong> del límite mensual de 50.000 €.<br/>• 🌱 <strong>Agropecuaria Portuguesa</strong> está exenta por actividad primaria agropecuaria (Art. 4) y lleva 6 meses bajo umbral: puede evaluar revocatoria a Ordinario.<br/>• ✅ <strong>Restaurante La Brasa Grill</strong> está protegido como emprendimiento (&lt; 3 años).',
+            card: '• <strong>[Alerta] Distribuidora Los Llanos</strong> (Ordinario) va por el <strong>86 %</strong> del límite mensual de 50.000 €.<br/>• <strong>[Exento] Agropecuaria Portuguesa</strong> está exenta por actividad primaria agropecuaria (Art. 4) y lleva 6 meses bajo umbral: puede evaluar revocatoria a Ordinario.<br/>• <strong>[Protegido] Restaurante La Brasa Grill</strong> está protegido como emprendimiento (&lt; 3 años).',
             cites: ['SNAT/2026/00099', 'Euro BCV Bs. 55,12']
           };
         }
@@ -3276,7 +3333,7 @@
           return {
             role: 'ai',
             text: 'Listo, aquí tienes el mensaje redactado para el dueño de la empresa:',
-            card: `<div style="font-style:italic;margin-bottom:8px;">"${txt}"</div><button class="btn btn-sm btn-primary" onclick="navigator.clipboard?.writeText('${txt.replace(/'/g,"")}');showToast('Mensaje copiado para pegar en WhatsApp.')">📋 Copiar para WhatsApp</button>`,
+            card: `<div style="font-style:italic;margin-bottom:8px;">"${txt}"</div><button class="btn btn-sm btn-primary" onclick="navigator.clipboard?.writeText('${txt.replace(/'/g,"")}');showToast('Mensaje copiado para pegar en WhatsApp.')"><svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copiar para WhatsApp</button>`,
             cites: [comp.rif]
           };
         }
@@ -3284,7 +3341,7 @@
           return {
             role: 'ai',
             text: `Revisé las <strong>${comp.invoicesMonth} facturas</strong> de ${comp.name}:`,
-            card: `✅ Todos los montos de IVA y exento cuadran exacto.<br/>✅ Sin facturas repetidas en el libro.<br/>${comp.pendingOcr > 0 ? `⚠️ Faltan ${comp.pendingOcr} facturas por confirmar.` : '✅ Todo listo para descargar los archivos del SENIAT.'}`,
+            card: `OK — Todos los montos de IVA y exento cuadran exacto.<br/>OK — Sin facturas repetidas en el libro.<br/>${comp.pendingOcr > 0 ? `Pendiente: Faltan ${comp.pendingOcr} facturas por confirmar.` : 'OK — Todo listo para descargar los archivos del SENIAT.'}`,
             cites: ['Revisión Automática']
           };
         }
@@ -3292,7 +3349,7 @@
           return {
             role: 'ai',
             text: `Te preparé el asiento de provisión de impuestos para <strong>${comp.name}</strong>:`,
-            card: `Gasto Tributos / IGTF → Debe ${fmtBs(comp.igtfUsd * BCV_RATE || 12450)}<br/>Impuestos por Pagar → Haber ${fmtBs(comp.igtfUsd * BCV_RATE || 12450)}<br/><button class="btn btn-sm btn-soft" style="margin-top:8px;" onclick="showToast('Asiento guardado en el Libro Diario de ${comp.name}.')">✓ Guardar asiento</button>`,
+            card: `Gasto Tributos / IGTF → Debe ${fmtBs(comp.igtfUsd * BCV_RATE || 12450)}<br/>Impuestos por Pagar → Haber ${fmtBs(comp.igtfUsd * BCV_RATE || 12450)}<br/><button class="btn btn-sm btn-soft" style="margin-top:8px;" onclick="showToast('Asiento guardado en el Libro Diario de ${comp.name}.')">Guardar asiento</button>`,
             cites: ['Libro Diario']
           };
         }
@@ -3464,7 +3521,7 @@
       document.getElementById('bankReconcileBody').innerHTML = items.map(it => `
         <tr>
           <td><strong>${it.bank}</strong></td><td>${it.desc}</td><td class="num">${it.amt}</td>
-          <td>${it.done ? `<span class="status-pill st-green">✓ ${it.match}</span>` : `<span class="status-pill st-amber">Sugerido: ${it.match}</span>`}</td>
+          <td>${it.done ? `<span class="status-pill st-green">${it.match}</span>` : `<span class="status-pill st-amber">Sugerido: ${it.match}</span>`}</td>
         </tr>
       `).join('');
       document.getElementById('bankReconcileMobile').innerHTML = items.map(it => `
@@ -3473,7 +3530,7 @@
             <div><strong style="font-size:13.5px;">${it.bank}</strong><div style="font-size:12px;color:var(--text-secondary);">${it.desc}</div></div>
             <span class="num" style="font-size:13.5px;">${it.amt}</span>
           </div>
-          <div>${it.done ? `<span class="status-pill st-green">✓ Conciliado: ${it.match}</span>` : `<span class="status-pill st-amber">Sugerido: ${it.match}</span>`}</div>
+          <div>${it.done ? `<span class="status-pill st-green">Conciliado: ${it.match}</span>` : `<span class="status-pill st-amber">Sugerido: ${it.match}</span>`}</div>
         </div>
       `).join('');
     }
@@ -3694,9 +3751,9 @@
 
     // ==================== ESCUDO FISCAL SENIAT & SUDEBAN 2027 ====================
     let sudebanAlerts = [
-      { id: 1, level: 'st-red', badge: '🔴 Riesgo Alto', title: 'Cobro comercial recibido en cuenta personal de socio', detail: 'Farmacia Central Araure · 2 Pagos Móviles por Bs. 68.400 cayeron en cuenta natural de un socio. El cruce SENIAT–SUDEBAN marca cuentas de terceros automáticamente.', action: 'Emitir factura y reubicar a cuenta jurídica', done: false },
-      { id: 2, level: 'st-amber', badge: '🟡 Por Justificar', title: 'Depósitos en Banesco / Banco R4 sin factura asociada', detail: 'Inversiones El Llano · Bs. 74.400 ingresaron por transferencia (préstamo de socio / traspaso propio). Sin soporte documental el fisco puede presumirlo como venta omitida.', action: 'Adjuntar Acta de Préstamo / Soporte', done: false },
-      { id: 3, level: 'st-amber', badge: '🟡 Revisar P2P', title: 'Movimientos recurrentes P2P / USDT en bolívares', detail: 'Ferretería Industrial Acarigua · 4 entradas por cambio de divisas P2P ($1.850) sin recibo de operación ni registro de IGTF.', action: 'Documentar operación y tasa BCV', done: false }
+      { id: 1, level: 'st-red', badge: '<span class="sdot sdot-red"></span> Riesgo Alto', title: 'Cobro comercial recibido en cuenta personal de socio', detail: 'Farmacia Central Araure · 2 Pagos Móviles por Bs. 68.400 cayeron en cuenta natural de un socio. El cruce SENIAT–SUDEBAN marca cuentas de terceros automáticamente.', action: 'Emitir factura y reubicar a cuenta jurídica', done: false },
+      { id: 2, level: 'st-amber', badge: '<span class="sdot sdot-amber"></span> Por Justificar', title: 'Depósitos en Banesco / Banco R4 sin factura asociada', detail: 'Inversiones El Llano · Bs. 74.400 ingresaron por transferencia (préstamo de socio / traspaso propio). Sin soporte documental el fisco puede presumirlo como venta omitida.', action: 'Adjuntar Acta de Préstamo / Soporte', done: false },
+      { id: 3, level: 'st-amber', badge: '<span class="sdot sdot-amber"></span> Revisar P2P', title: 'Movimientos recurrentes P2P / USDT en bolívares', detail: 'Ferretería Industrial Acarigua · 4 entradas por cambio de divisas P2P ($1.850) sin recibo de operación ni registro de IGTF.', action: 'Documentar operación y tasa BCV', done: false }
     ];
 
     let diapAssets = [
@@ -3724,7 +3781,7 @@
     function renderShieldModule() {
       const pendingCount = sudebanAlerts.filter(a => !a.done).length;
       const badgeEl = document.getElementById('shieldBadge');
-      if (badgeEl) badgeEl.textContent = pendingCount || '✓';
+      if (badgeEl) badgeEl.textContent = pendingCount || 'OK';
       document.getElementById('cruceDiffBadge').textContent = pendingCount ? `${pendingCount} alertas` : 'Todo cubierto';
       document.getElementById('cruceDiffBadge').className = 'trend-pill ' + (pendingCount ? 'trend-warn' : 'trend-up');
       document.getElementById('cruceDiffVal').textContent = pendingCount ? 'Bs. 142.800' : 'Bs. 0,00';
@@ -3734,7 +3791,7 @@
         <div style="padding:14px;border-radius:14px;background:${a.done ? '#F2FBF6' : 'var(--surface-muted)'};border:1px solid ${a.done ? '#BFE9CE' : 'var(--border)'};display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
           <div style="max-width:700px;">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
-              <span class="status-pill ${a.done ? 'st-green' : a.level}">${a.done ? '✓ Respaldado' : a.badge}</span>
+              <span class="status-pill ${a.done ? 'st-green' : a.level}">${a.done ? 'Respaldado' : a.badge}</span>
               <strong style="font-size:13.5px;">${a.title}</strong>
             </div>
             <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.45;">${a.detail}</div>
@@ -3748,10 +3805,10 @@
 
       // Termómetro SPE (SNAT/2026/00099)
       const speRows = [
-        { name: 'Distribuidora Los Llanos, C.A.', type: 'Ordinario', eurMonth: 43200, limit: 50000, tag: '⚠️ 86 % del umbral · Cerca de pasar a Especial', cls: 'st-amber' },
+        { name: 'Distribuidora Los Llanos, C.A.', type: 'Ordinario', eurMonth: 43200, limit: 50000, tag: '86 % del umbral · Cerca de pasar a Especial', cls: 'st-amber' },
         { name: 'Ferretería Industrial Acarigua, C.A.', type: 'Especial', eurMonth: 62400, limit: 50000, tag: 'Supera umbral regional (se mantiene Especial)', cls: 'st-red' },
-        { name: 'Agropecuaria Portuguesa, C.A.', type: 'Especial', eurMonth: 28900, limit: 50000, tag: '🌱 Exento Sector Primario (Art. 4) · 6 meses bajo umbral (elegible revocatoria)', cls: 'st-green' },
-        { name: 'Restaurante La Brasa Grill, C.A.', type: 'Ordinario', eurMonth: 19800, limit: 50000, tag: '🛡️ Emprendimiento < 3 años (Excluido Art. 4)', cls: 'st-blue' },
+        { name: 'Agropecuaria Portuguesa, C.A.', type: 'Especial', eurMonth: 28900, limit: 50000, tag: 'Exento Sector Primario (Art. 4) · 6 meses bajo umbral (elegible revocatoria)', cls: 'st-green' },
+        { name: 'Restaurante La Brasa Grill, C.A.', type: 'Ordinario', eurMonth: 19800, limit: 50000, tag: 'Emprendimiento < 3 años (Excluido Art. 4)', cls: 'st-blue' },
       ];
       document.getElementById('speThermometerList').innerHTML = speRows.map(r => {
         const pct = Math.min(100, Math.round((r.eurMonth / r.limit) * 100));
@@ -3790,7 +3847,7 @@
       document.getElementById('sudebanChecklist').innerHTML = checks.map(c => `
         <div style="padding:11px 12px;border-radius:12px;background:var(--surface-muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div><strong>${c[0]}</strong><div style="font-size:11.5px;color:var(--text-muted);">${c[1]}</div></div>
-          <span class="status-pill ${c[2]}">${c[2] === 'st-green' ? '✓ Listo' : 'Renovar'}</span>
+          <span class="status-pill ${c[2]}">${c[2] === 'st-green' ? 'Listo' : 'Renovar'}</span>
         </div>
       `).join('');
 
@@ -3798,7 +3855,7 @@
       document.getElementById('rifEventsList').innerHTML = rifEvents.map(ev => `
         <div style="padding:11px 12px;border-radius:12px;background:${ev.ok ? 'var(--surface-muted)' : '#FFF6E8'};display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <div><strong>${ev.label}</strong><div style="font-size:11.5px;color:var(--text-secondary);">${ev.status}</div></div>
-          <span class="status-pill ${ev.ok ? 'st-green' : 'st-amber'}">${ev.ok ? '✓ Al día' : 'Actualizar SENIAT'}</span>
+          <span class="status-pill ${ev.ok ? 'st-green' : 'st-amber'}">${ev.ok ? 'Al día' : 'Actualizar SENIAT'}</span>
         </div>
       `).join('');
     }
@@ -3807,7 +3864,7 @@
       const item = sudebanAlerts.find(a => a.id === id);
       if (item) item.done = true;
       renderShieldModule();
-      showToast('✓ Movimiento respaldado y documentado para el cruce bancario SENIAT–SUDEBAN.');
+      showToast('Movimiento respaldado y documentado para el cruce bancario SENIAT–SUDEBAN.');
     }
 
     function runSudebanAudit() {
@@ -3833,12 +3890,12 @@
 
     function transmitContingencyNow() {
       document.getElementById('contingencyAlertStrip').style.display = 'none';
-      showToast('✓ PDF de contingencia #00412 transmitido al SENIAT dentro del plazo legal de 24 horas.');
+      showToast('PDF de contingencia #00412 transmitido al SENIAT dentro del plazo legal de 24 horas.');
     }
 
     function syncConnectedBanks() {
       renderBankTable(true);
-      showToast('🔄 Banca Conectada sincronizada (Banco R4, Banesco, Mercantil, BDV): 0 pagos huérfanos, todo conciliado.');
+      showToast('Banca Conectada sincronizada (Banco R4, Banesco, Mercantil, BDV): 0 pagos huérfanos, todo conciliado.');
     }
 
     // ==================== BOOT ====================
