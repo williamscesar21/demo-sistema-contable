@@ -1388,6 +1388,13 @@
                 Libros y Declaración
               </span>
             </button>
+            <button class="nav-item" data-view="shield" onclick="switchView('shield')">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                Escudo Fiscal 2027
+              </span>
+              <span class="nav-badge" id="shieldBadge">3</span>
+            </button>
           </div>
         </div>
 
@@ -1812,25 +1819,156 @@
           </div>
         </section>
 
+        <!-- ==================== VIEW 4B: ESCUDO FISCAL SENIAT & SUDEBAN 2027 ==================== -->
+        <section class="view" id="view-shield">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Escudo Fiscal SENIAT &amp; SUDEBAN</h1>
+              <p class="page-subtitle">Protege a tus clientes ante el cruce bancario SENIAT–SUDEBAN, los nuevos umbrales Especiales, el patrimonio DIAP y la normativa bancaria 010.25</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-soft" onclick="openDocPreview('expediente_sudeban')">Paquete Bancario 010.25</button>
+              <button class="btn btn-primary" onclick="runSudebanAudit()">⚡ Auditar Cruce Bancario</button>
+            </div>
+          </div>
+
+          <div class="filter-tabs">
+            <button class="filter-tab active" onclick="switchShieldTab('cruce', this)">🛡️ Cruce Bancos vs. Ventas</button>
+            <button class="filter-tab" onclick="switchShieldTab('spe', this)">🌡️ Umbrales Especiales</button>
+            <button class="filter-tab" onclick="switchShieldTab('diap', this)">💎 Patrimonio DIAP y Cripto</button>
+            <button class="filter-tab" onclick="switchShieldTab('sudeban', this)">🏛️ Bancos 010.25 y RIF</button>
+          </div>
+
+          <!-- TAB 1: CRUCE SENIAT-SUDEBAN -->
+          <div id="shieldTabCruce" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-top"><span class="kpi-label">Recibido en Bancos</span><span class="kpi-icon">🏦</span></div>
+                <div class="kpi-mid"><span class="kpi-value">Bs. 4.583.657</span><span class="trend-pill trend-up">Pago Móvil + Transf.</span></div>
+                <div class="kpi-foot">Banesco, Mercantil, R4, BDV</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-top"><span class="kpi-label">Ventas Facturadas</span><span class="kpi-icon">🧾</span></div>
+                <div class="kpi-mid"><span class="kpi-value">Bs. 4.440.857</span><span class="trend-pill trend-up">96,9 % cubierto</span></div>
+                <div class="kpi-foot">Libro de Ventas Dic 2026</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-top"><span class="kpi-label">Diferencia por Justificar</span><span class="kpi-icon">⚠️</span></div>
+                <div class="kpi-mid"><span class="kpi-value" style="color:var(--amber-text)" id="cruceDiffVal">Bs. 142.800</span><span class="trend-pill trend-warn" id="cruceDiffBadge">3 alertas</span></div>
+                <div class="kpi-foot">Evita citación SENIAT–SUDEBAN</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-top"><span class="kpi-label">Cuentas de Terceros</span><span class="kpi-icon">🚫</span></div>
+                <div class="kpi-mid"><span class="kpi-value" style="color:var(--red-text)" id="thirdPartyCount">1 alerta</span><span class="trend-pill trend-down">Corregir</span></div>
+                <div class="kpi-foot">Pagos a cuenta personal de socio</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Alertas del Cruce Bancario (Antes de que el SENIAT te cite)</div>
+                  <div class="card-sub">Todo ingreso bancario sin factura debe emitirse o documentarse (préstamo de socio, traspaso propio o reintegro)</div>
+                </div>
+              </div>
+              <div id="sudebanAlertsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+          </div>
+
+          <!-- TAB 2: TERMÓMETRO UMBRALES SPE (SNAT/2026/00099) -->
+          <div id="shieldTabSpe" class="card" style="display:none;">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Termómetro de Contribuyente Especial (SNAT/2026/00099)</div>
+                <div class="card-sub">Mide ventas en veces el Euro oficial BCV · Umbral regional: <strong>50.000 € / mes</strong> (3 meses) o <strong>600.000 € / año</strong> · Excluye sector primario agropecuario y emprendimientos (&lt; 3 años)</div>
+              </div>
+            </div>
+            <div id="speThermometerList" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+
+          <!-- TAB 3: PATRIMONIO DIAP Y CRIPTOACTIVOS -->
+          <div id="shieldTabDiap" style="display:none;flex-direction:column;gap:14px;">
+            <div class="card" style="background:linear-gradient(90deg,#EEF4FF 0%,#FFFFFF 75%);border-color:#D8E6FF;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:14px;font-weight:800;color:var(--blue-text);">Adiós al IGP → Nueva Declaración Informativa Anual de Patrimonio (DIAP)</div>
+                  <div style="font-size:12.5px;color:var(--text-secondary);margin-top:3px;">Se eliminó el pago del Impuesto a los Grandes Patrimonios. Ahora solo se presenta la declaración informativa anual incluyendo bienes locales, en el exterior y criptoactivos (sin impuesto a pagar).</div>
+                </div>
+                <span class="status-pill st-blue">Solo Informativa ($0 a pagar)</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Inventario Patrimonial y Criptoactivos (DIAP)</div>
+                  <div class="card-sub">Soportes y avalúos listos para declarar sin inconsistencias</div>
+                </div>
+                <div class="header-actions">
+                  <button class="btn btn-sm" onclick="addDemoCryptoAsset()">+ Agregar bien / billetera</button>
+                  <button class="btn btn-sm btn-primary" onclick="showToast('Borrador de Declaración Informativa de Patrimonio (DIAP) exportado en PDF.')">Generar Borrador DIAP</button>
+                </div>
+              </div>
+              <div class="table-wrap desktop-table-only">
+                <table>
+                  <thead><tr><th>Tipo de Bien</th><th>Descripción / Ubicación</th><th>Soporte / Avalúo</th><th>Valor Estimado (USD)</th></tr></thead>
+                  <tbody id="diapTableBody"></tbody>
+                </table>
+              </div>
+              <div class="mobile-cards" id="diapMobileCards"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: EXPEDIENTE BANCARIO SUDEBAN 010.25 & RIF DIGITAL -->
+          <div id="shieldTabSudeban" class="grid-2" style="display:none;">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Expediente Bancario (Resolución SUDEBAN 010.25)</div>
+                  <div class="card-sub">Recaudos de Debida Diligencia y Beneficiario Final para mantener cuentas jurídicas activas</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-size:13px;" id="sudebanChecklist"></div>
+              <button class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="openDocPreview('expediente_sudeban')">Generar Carpeta Lista para el Banco</button>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <div class="card-title">Monitor de Eventos del RIF Digital (SNAT/2026/00080)</div>
+                  <div class="card-sub">El RIF ya no vence cada 3 años, pero exige actualización inmediata ante cualquier cambio mercantil</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px;font-size:13px;" id="rifEventsList"></div>
+              <button class="btn btn-soft" style="width:100%;margin-top:14px;" onclick="triggerRifEventDemo()">+ Registrar cambio de Junta Directiva / Domicilio</button>
+            </div>
+          </div>
+        </section>
+
         <!-- ==================== VIEW 5: FACTURACIÓN DIGITAL (100 % AMIGABLE, SIN JSON) ==================== -->
         <section class="view" id="view-invoicing">
           <div class="page-header">
             <div>
-              <h1 class="page-title">Facturación Digital SENIAT</h1>
-              <p class="page-subtitle">Cada empresa conectada a su imprenta digital autorizada para emitir facturas y comprobantes con número de control al instante</p>
+              <h1 class="page-title">Facturación Digital y Contingencia</h1>
+              <p class="page-subtitle">Emite facturas, notas de crédito/débito, guías y retenciones digitales + control de contingencia en papel (SNAT/2026/00093)</p>
             </div>
             <button class="btn btn-primary" onclick="openConnectModal()">+ Conectar empresa</button>
           </div>
 
-          <div class="card" style="background:linear-gradient(90deg,#FFF5F1 0%,#FFFFFF 70%);border-color:var(--accent-soft-2);">
-            <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
-              <div style="max-width:740px;">
-                <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:4px;">Sin complicaciones técnicas: todo ocurre automático por detrás</div>
+          <!-- Cuenta regresiva transición 19 abril 2027 + Contingencia 24h -->
+          <div class="card" style="background:linear-gradient(90deg,#FFF5F1 0%,#FFFFFF 72%);border-color:var(--accent-soft-2);">
+            <div style="display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+              <div style="max-width:720px;">
+                <div style="font-size:14px;font-weight:800;color:var(--accent);margin-bottom:4px;">Transición Facturación Digital — Plazo legal: 19 de abril de 2027 (faltan 116 días)</div>
                 <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">
-                  Cada empresa se vincula una sola vez con su imprenta digital autorizada por el SENIAT (The Factory HKA o Unidigital). Al emitir una factura o comprobante de retención, el sistema asigna el <strong>Número de Control oficial</strong>, calcula el IVA e IGTF a tasa BCV y registra el asiento contable automáticamente.
+                  Las máquinas fiscales ya son opcionales y los talonarios de papel quedan <strong>solo para contingencias</strong> (cortes eléctricos o fallas de internet), con obligación de <strong>transmitirlos en PDF al día siguiente</strong>.
                 </div>
               </div>
-              <span class="status-pill st-green">Listo Normativa 2026–2027</span>
+              <button class="btn btn-soft btn-sm" onclick="registerContingencyPaper()">⚡ Registrar factura en papel (Contingencia 24h)</button>
+            </div>
+            <div id="contingencyAlertStrip" style="margin-top:12px;padding:11px 14px;border-radius:12px;background:#FEF5E4;border:1px solid #F6D59A;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;">
+              <div><strong>⚠️ 1 factura de contingencia en papel emitida hoy (Talonario #00412)</strong> — Tienes hasta mañana para transmitir el PDF al SENIAT.</div>
+              <button class="btn btn-primary btn-sm" onclick="transmitContingencyNow()">Transmitir PDF ahora</button>
             </div>
           </div>
 
@@ -1840,7 +1978,7 @@
               <div class="card-head">
                 <div>
                   <div class="card-title">Empresas con Facturación Digital</div>
-                  <div class="card-sub">Estado de conexión individual de cada RIF</div>
+                  <div class="card-sub">Estado de conexión y desincorporación de talonarios viejos por RIF</div>
                 </div>
               </div>
               <div class="table-wrap desktop-table-only">
@@ -1854,22 +1992,32 @@
               <div class="mobile-cards" id="invoicingCompaniesMobile"></div>
             </div>
 
-            <!-- Visual Digital Invoice Simulator (NO JSON!) -->
+            <!-- Visual Digital Document Simulator (Factura, NC, ND, Guía, Retención) -->
             <div class="card">
               <div class="card-head">
                 <div>
-                  <div class="card-title">Emitir Factura Digital (Prueba visual)</div>
-                  <div class="card-sub">Así se genera y timbra una factura oficial en 1 clic</div>
+                  <div class="card-title">Emitir Documento Digital (Prueba visual)</div>
+                  <div class="card-sub">Facturas, notas de crédito/débito, guías de despacho y retenciones con control SENIAT</div>
                 </div>
               </div>
 
               <div class="field-grid" style="margin-top:0;margin-bottom:14px;">
-                <div class="field" style="grid-column: 1 / -1;">
+                <div class="field">
+                  <label>Tipo de documento</label>
+                  <select id="invSimDocType" onchange="renderDigitalInvoicePreview()">
+                    <option value="FACTURA DIGITAL">Factura Digital</option>
+                    <option value="NOTA DE CRÉDITO">Nota de Crédito</option>
+                    <option value="NOTA DE DÉBITO">Nota de Débito</option>
+                    <option value="GUÍA DE DESPACHO">Orden de Entrega / Guía</option>
+                    <option value="RETENCIÓN DIGITAL">Comprobante Retención (14 díg.)</option>
+                  </select>
+                </div>
+                <div class="field">
                   <label>Empresa emisora</label>
                   <select id="invSimCompany" onchange="renderDigitalInvoicePreview()"></select>
                 </div>
                 <div class="field">
-                  <label>Cliente / Comprador</label>
+                  <label>Cliente / Proveedor</label>
                   <input id="invSimClient" value="Comercializadora El Centro, C.A." oninput="renderDigitalInvoicePreview()" />
                 </div>
                 <div class="field">
@@ -1879,7 +2027,7 @@
               </div>
 
               <button class="btn btn-primary" style="width:100%;margin-bottom:14px;" onclick="issueDemoDigitalInvoice()">
-                ✓ Emitir Factura Digital Oficial
+                ✓ Emitir Documento Digital Oficial
               </button>
 
               <div class="digital-invoice-card" id="digitalInvoicePreview"></div>
@@ -2178,13 +2326,17 @@
                 </table>
               </div>
               <div class="mobile-cards" id="bankReconcileMobile"></div>
+              <div style="margin-top:14px;padding:12px;border-radius:14px;background:var(--surface-muted);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;">
+                <div><strong>Banca Conectada Automática:</strong> Banco R4 · Banesco · Mercantil · BDV · BNC</div>
+                <button class="btn btn-sm btn-soft" onclick="syncConnectedBanks()">🔄 Sincronizar Pagos Móviles</button>
+              </div>
             </div>
 
             <div class="card">
               <div class="card-head">
                 <div>
-                  <div class="card-title">Nómina y Aportes de Ley</div>
-                  <div class="card-sub">14 trabajadores activos · Diciembre 2026</div>
+                  <div class="card-title">Aportes Parafiscales Vigentes (2026–2027)</div>
+                  <div class="card-sub">Actualizado a reforma dic 2026 (LOCTI, FONA, Deporte y Turismo suprimidos)</div>
                 </div>
               </div>
               <div class="table-wrap">
@@ -2194,8 +2346,9 @@
                     <tr><td><strong>Ley de Pensiones (9 %)</strong></td><td class="num">Bs. 31.488,00</td><td><span class="status-pill st-amber">Por declarar</span></td></tr>
                     <tr><td><strong>Seguro Social (IVSS)</strong></td><td class="num">Bs. 12.640,00</td><td><span class="status-pill st-green">Pagado</span></td></tr>
                     <tr><td><strong>FAOV / BANAVIH</strong></td><td class="num">Bs. 9.810,50</td><td><span class="status-pill st-blue">Archivo listo</span></td></tr>
+                    <tr><td><strong>INCES (Trimestral 2 %)</strong></td><td class="num">Bs. 18.200,00</td><td><span class="status-pill st-gray">Próx. ene</span></td></tr>
                     <tr><td><strong>Patente Municipal (ISAE)</strong></td><td class="num">Bs. 66.612,86</td><td><span class="status-pill st-amber">Vence 30/12</span></td></tr>
-                    <tr><td><strong>Prestaciones Sociales</strong></td><td class="num">Bs. 44.120,00</td><td><span class="status-pill st-green">Al día</span></td></tr>
+                    <tr><td style="color:var(--text-muted)">LOCTI / FONA / Deporte / Turismo</td><td class="num" style="color:var(--text-muted)">Bs. 0,00</td><td><span class="status-pill st-green">Suprimidos 2027</span></td></tr>
                   </tbody>
                 </table>
               </div>
@@ -2280,7 +2433,7 @@
                 <div class="field"><label>IVA General (%)</label><input value="16" /></div>
                 <div class="field"><label>IGTF Divisas (%)</label><input value="3" /></div>
                 <div class="field"><label>Ley de Pensiones (%)</label><input value="9" /></div>
-                <div class="field"><label>Unidad Tributaria (Bs.)</label><input value="9.00" /></div>
+                <div class="field"><label>Unidad Tributaria (Nuevo COT · Euro BCV)</label><input value="55.12 (Atada al Euro hasta 2028)" readonly style="background:var(--surface-muted)" /></div>
               </div>
             </div>
             <div class="card">
@@ -2881,15 +3034,18 @@
     function renderDigitalInvoicePreview() {
       const id = document.getElementById('invSimCompany').value || 'c1';
       const comp = companies.find(c => c.id === id) || companies[0];
+      const docType = document.getElementById('invSimDocType')?.value || 'FACTURA DIGITAL';
       const client = document.getElementById('invSimClient').value || 'Cliente de Prueba, C.A.';
       const baseUsd = Math.max(1, parseFloat(document.getElementById('invSimAmount').value) || 300);
       const baseBs = baseUsd * BCV_RATE;
       const ivaBs = baseBs * 0.16;
-      const totalBs = baseBs + ivaBs;
+      const totalBs = docType === 'RETENCIÓN DIGITAL' ? ivaBs * 0.75 : baseBs + ivaBs;
+      const ctrlLabel = docType === 'RETENCIÓN DIGITAL' ? `20261200000019` : lastIssuedCtrl;
 
       document.getElementById('digitalInvoicePreview').innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
           <div>
+            <div style="font-size:11px;font-weight:800;color:var(--accent);letter-spacing:0.03em;">${docType}</div>
             <div style="font-weight:800;font-size:15px;">${comp.name}</div>
             <div style="font-size:12px;color:var(--text-muted);">RIF ${comp.rif} · Imprenta: ${comp.digitalActive ? comp.digitalProvider : 'The Factory HKA'}</div>
           </div>
@@ -2897,20 +3053,21 @@
         </div>
         <div class="inv-divider"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;background:var(--surface-muted);padding:10px;border-radius:12px;">
-          <div><span style="color:var(--text-muted)">Factura Nro.</span><div class="num">${lastIssuedNumber}</div></div>
-          <div><span style="color:var(--text-muted)">Control SENIAT</span><div class="num" style="color:var(--accent)">${lastIssuedCtrl}</div></div>
-          <div><span style="color:var(--text-muted)">Cliente</span><div style="font-weight:700;">${client}</div></div>
-          <div><span style="color:var(--text-muted)">Fecha / Tasa BCV</span><div class="num">23/12/2026 · Bs. ${BCV_RATE}</div></div>
+          <div><span style="color:var(--text-muted)">Documento Nro.</span><div class="num">${lastIssuedNumber}</div></div>
+          <div><span style="color:var(--text-muted)">Control SENIAT</span><div class="num" style="color:var(--accent)">${ctrlLabel}</div></div>
+          <div><span style="color:var(--text-muted)">Cliente / Prov.</span><div style="font-weight:700;">${client}</div></div>
+          <div><span style="color:var(--text-muted)">Fecha / Tasa BCV</span><div class="num">24/12/2026 · Bs. ${BCV_RATE}</div></div>
         </div>
         <div>
-          <div class="inv-row"><span style="color:var(--text-secondary)">Base Imponible (USD ${baseUsd.toFixed(2)})</span><span class="num">${fmtBs(baseBs)}</span></div>
-          <div class="inv-row"><span style="color:var(--text-secondary)">IVA (16 %)</span><span class="num">${fmtBs(ivaBs)}</span></div>
+          <div class="inv-row"><span style="color:var(--text-secondary)">Monto en Divisa (Ref. Obligatoria)</span><span class="num">$${baseUsd.toFixed(2)} USD</span></div>
+          <div class="inv-row"><span style="color:var(--text-secondary)">Base Imponible en Bolívares</span><span class="num">${fmtBs(baseBs)}</span></div>
+          <div class="inv-row"><span style="color:var(--text-secondary)">${docType === 'RETENCIÓN DIGITAL' ? 'Retención IVA 75 % (Correo verificado)' : 'IVA (16 %)'}</span><span class="num">${fmtBs(docType === 'RETENCIÓN DIGITAL' ? ivaBs * 0.75 : ivaBs)}</span></div>
           <div class="inv-divider"></div>
-          <div class="inv-row" style="font-size:15px;"><strong>Total Factura</strong><strong class="num" style="color:var(--accent)">${fmtBs(totalBs)}</strong></div>
+          <div class="inv-row" style="font-size:15px;"><strong>Total Documento</strong><strong class="num" style="color:var(--accent)">${fmtBs(totalBs)}</strong></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-sm" style="flex:1;" onclick="showToast('Factura #${lastIssuedNumber} enviada al cliente por WhatsApp y correo.')">Enviar al Cliente</button>
-          <button class="btn btn-sm btn-soft" style="flex:1;" onclick="showToast('PDF oficial de Factura #${lastIssuedNumber} descargado.')">Descargar PDF</button>
+          <button class="btn btn-sm" style="flex:1;" onclick="showToast('${docType} #${lastIssuedNumber} enviado por WhatsApp y correo.')">Enviar al Cliente</button>
+          <button class="btn btn-sm btn-soft" style="flex:1;" onclick="showToast('PDF oficial #${lastIssuedNumber} descargado.')">Descargar PDF</button>
         </div>
       `;
     }
@@ -3011,9 +3168,9 @@
         document.getElementById('chatActiveSub').textContent = '8 empresas conectadas en tiempo real';
         document.getElementById('chatPrompts').innerHTML = [
           '¿Qué empresas vencen esta semana?',
-          'Compárame el IVA de todas',
-          '¿Quién tiene facturas por revisar?',
-          '¿A quién le falta facturación digital?'
+          'Revisa riesgos del cruce SENIAT-SUDEBAN',
+          '¿Quién está cerca del umbral Especial?',
+          '¿Qué cambió con el SENIAT en dic 2026?'
         ].map(p => `<button class="prompt-chip" onclick="quickPrompt('${p}')">${p}</button>`).join('');
       } else {
         document.getElementById('chatActiveTitle').textContent = `🏢 ${comp.name}`;
@@ -3057,6 +3214,30 @@
     function generateSmartAiReply(q) {
       const ql = q.toLowerCase();
       if (chatScope === 'global') {
+        if (ql.includes('sudeban') || ql.includes('cruce') || ql.includes('terceros') || ql.includes('banco')) {
+          return {
+            role: 'ai',
+            text: 'Analicé el <strong>Cruce Bancario SENIAT–SUDEBAN</strong> de tus 8 empresas en diciembre:',
+            card: '• ⚠️ <strong>Inversiones El Llano</strong>: Bs. 142.800 recibidos en Banesco/R4 aún sin factura o acta de respaldo.<br/>• 🔴 <strong>Farmacia Central</strong>: se detectaron 2 cobros de clientes enviados a la cuenta personal de un socio (alto riesgo de citación).<br/>• 🟡 <strong>Ferretería Industrial</strong>: movimiento P2P/USDT de $1.850 pendiente de soporte contable.',
+            cites: ['Escudo SENIAT–SUDEBAN', 'Art. 134 COT']
+          };
+        }
+        if (ql.includes('umbral') || ql.includes('especial') || ql.includes('00099')) {
+          return {
+            role: 'ai',
+            text: 'Según los nuevos umbrales en <strong>veces el Euro BCV (SNAT/2026/00099)</strong>:',
+            card: '• ⚠️ <strong>Distribuidora Los Llanos</strong> (Ordinario) va por el <strong>86 %</strong> del límite mensual de 50.000 €.<br/>• 🌱 <strong>Agropecuaria Portuguesa</strong> está exenta por actividad primaria agropecuaria (Art. 4) y lleva 6 meses bajo umbral: puede evaluar revocatoria a Ordinario.<br/>• ✅ <strong>Restaurante La Brasa Grill</strong> está protegido como emprendimiento (&lt; 3 años).',
+            cites: ['SNAT/2026/00099', 'Euro BCV Bs. 55,12']
+          };
+        }
+        if (ql.includes('camb') || ql.includes('2026') || ql.includes('2027') || ql.includes('diap')) {
+          return {
+            role: 'ai',
+            text: 'Resumen rápido de las <strong>reformas SENIAT/SUDEBAN vigentes 2026–2027</strong> ya configuradas en tu sistema:',
+            card: '1) <strong>Facturación Digital (19/04/2027):</strong> máquinas fiscales opcionales y papel solo para contingencias (reporte en 24h).<br/>2) <strong>Adiós al IGP → DIAP:</strong> ahora es solo declaración informativa (incluye criptoactivos).<br/>3) <strong>Nuevo COT:</strong> UT indexada al Euro BCV hasta 2028.<br/>4) <strong>RIF Digital:</strong> ya no vence cada 3 años, se actualiza por eventos.<br/>5) <strong>Parafiscales:</strong> suprimidos LOCTI, FONA, Deporte y Turismo.',
+            cites: ['Escudo Fiscal 2027']
+          };
+        }
         if (ql.includes('venc') || ql.includes('semana')) {
           return {
             role: 'ai',
@@ -3458,7 +3639,8 @@
         balance_personal: 'Balance Personal — Compilación NISR 4410',
         comisario: 'Informe del Comisario (Código de Comercio)',
         eeff: 'Juego de Estados Financieros VEN-NIF (Bancos / Registro)',
-        liquidacion: 'Recibo de Liquidación de Prestaciones Sociales (LOTTT)'
+        liquidacion: 'Recibo de Liquidación de Prestaciones Sociales (LOTTT)',
+        expediente_sudeban: 'Expediente Bancario Jurídico — Resolución SUDEBAN 010.25'
       };
       document.getElementById('docPreviewTitle').textContent = titles[type] || 'Documento Contable';
 
@@ -3510,6 +3692,155 @@
     }
     function closeDocPreview() { document.getElementById('docPreviewModal').classList.remove('open'); }
 
+    // ==================== ESCUDO FISCAL SENIAT & SUDEBAN 2027 ====================
+    let sudebanAlerts = [
+      { id: 1, level: 'st-red', badge: '🔴 Riesgo Alto', title: 'Cobro comercial recibido en cuenta personal de socio', detail: 'Farmacia Central Araure · 2 Pagos Móviles por Bs. 68.400 cayeron en cuenta natural de un socio. El cruce SENIAT–SUDEBAN marca cuentas de terceros automáticamente.', action: 'Emitir factura y reubicar a cuenta jurídica', done: false },
+      { id: 2, level: 'st-amber', badge: '🟡 Por Justificar', title: 'Depósitos en Banesco / Banco R4 sin factura asociada', detail: 'Inversiones El Llano · Bs. 74.400 ingresaron por transferencia (préstamo de socio / traspaso propio). Sin soporte documental el fisco puede presumirlo como venta omitida.', action: 'Adjuntar Acta de Préstamo / Soporte', done: false },
+      { id: 3, level: 'st-amber', badge: '🟡 Revisar P2P', title: 'Movimientos recurrentes P2P / USDT en bolívares', detail: 'Ferretería Industrial Acarigua · 4 entradas por cambio de divisas P2P ($1.850) sin recibo de operación ni registro de IGTF.', action: 'Documentar operación y tasa BCV', done: false }
+    ];
+
+    let diapAssets = [
+      { type: 'Inmueble Comercial', desc: 'Galpón Av. Libertador, Acarigua (Avalúo 2026)', support: 'Título + Avalúo Ing. Certificado', valUsd: 185000 },
+      { type: 'Flota de Vehículos', desc: '2 Camiones de reparto (Placas A42BC1K / A91DE2M)', support: 'Certificados INTT al día', valUsd: 46000 },
+      { type: 'Cuentas en el Exterior', desc: 'Cuenta corporativa USD (Banesco Panamá)', support: 'Estado de cuenta al 30/09/2026', valUsd: 28400 },
+      { type: 'Criptoactivos (USDT)', desc: 'Billetera Tesorería Corporativa (TRC-20)', support: 'Extracto verificado para DIAP', valUsd: 14200 }
+    ];
+
+    let rifEvents = [
+      { label: 'Domicilio Fiscal (Acarigua-Araure)', status: 'Actualizado en RIF Digital', ok: true },
+      { label: 'Junta Directiva y Representante Legal', status: 'Coincide con última Acta de Asamblea', ok: true },
+      { label: 'Actividad Económica / Objeto Social', status: 'Verificado y vigente (sin vencimiento trienal)', ok: true }
+    ];
+
+    function switchShieldTab(tab, btn) {
+      btn.parentElement.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('shieldTabCruce').style.display = tab === 'cruce' ? 'flex' : 'none';
+      document.getElementById('shieldTabSpe').style.display = tab === 'spe' ? 'block' : 'none';
+      document.getElementById('shieldTabDiap').style.display = tab === 'diap' ? 'flex' : 'none';
+      document.getElementById('shieldTabSudeban').style.display = tab === 'sudeban' ? 'grid' : 'none';
+    }
+
+    function renderShieldModule() {
+      const pendingCount = sudebanAlerts.filter(a => !a.done).length;
+      const badgeEl = document.getElementById('shieldBadge');
+      if (badgeEl) badgeEl.textContent = pendingCount || '✓';
+      document.getElementById('cruceDiffBadge').textContent = pendingCount ? `${pendingCount} alertas` : 'Todo cubierto';
+      document.getElementById('cruceDiffBadge').className = 'trend-pill ' + (pendingCount ? 'trend-warn' : 'trend-up');
+      document.getElementById('cruceDiffVal').textContent = pendingCount ? 'Bs. 142.800' : 'Bs. 0,00';
+      document.getElementById('thirdPartyCount').textContent = sudebanAlerts[0].done ? '0 alertas' : '1 alerta';
+
+      document.getElementById('sudebanAlertsList').innerHTML = sudebanAlerts.map(a => `
+        <div style="padding:14px;border-radius:14px;background:${a.done ? '#F2FBF6' : 'var(--surface-muted)'};border:1px solid ${a.done ? '#BFE9CE' : 'var(--border)'};display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div style="max-width:700px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;">
+              <span class="status-pill ${a.done ? 'st-green' : a.level}">${a.done ? '✓ Respaldado' : a.badge}</span>
+              <strong style="font-size:13.5px;">${a.title}</strong>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.45;">${a.detail}</div>
+          </div>
+          ${a.done
+            ? '<span class="status-pill st-green">Listo ante fiscalización</span>'
+            : `<button class="btn btn-sm btn-primary" onclick="resolveSudebanAlert(${a.id})">${a.action}</button>`
+          }
+        </div>
+      `).join('');
+
+      // Termómetro SPE (SNAT/2026/00099)
+      const speRows = [
+        { name: 'Distribuidora Los Llanos, C.A.', type: 'Ordinario', eurMonth: 43200, limit: 50000, tag: '⚠️ 86 % del umbral · Cerca de pasar a Especial', cls: 'st-amber' },
+        { name: 'Ferretería Industrial Acarigua, C.A.', type: 'Especial', eurMonth: 62400, limit: 50000, tag: 'Supera umbral regional (se mantiene Especial)', cls: 'st-red' },
+        { name: 'Agropecuaria Portuguesa, C.A.', type: 'Especial', eurMonth: 28900, limit: 50000, tag: '🌱 Exento Sector Primario (Art. 4) · 6 meses bajo umbral (elegible revocatoria)', cls: 'st-green' },
+        { name: 'Restaurante La Brasa Grill, C.A.', type: 'Ordinario', eurMonth: 19800, limit: 50000, tag: '🛡️ Emprendimiento < 3 años (Excluido Art. 4)', cls: 'st-blue' },
+      ];
+      document.getElementById('speThermometerList').innerHTML = speRows.map(r => {
+        const pct = Math.min(100, Math.round((r.eurMonth / r.limit) * 100));
+        return `
+          <div style="padding:14px;border-radius:14px;background:var(--surface-muted);border:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div><strong>${r.name}</strong> <span class="status-pill ${r.type === 'Especial' ? 'st-red' : 'st-gray'}" style="margin-left:4px;">${r.type}</span></div>
+              <span class="num" style="font-size:13px;">€ ${r.eurMonth.toLocaleString('es-VE')} / € ${r.limit.toLocaleString('es-VE')} mes</span>
+            </div>
+            <div class="progress-bar-track" style="max-width:none;height:9px;margin-bottom:8px;">
+              <div class="progress-bar-fill" style="width:${pct}%;background:${pct >= 100 ? 'var(--red-text)' : pct >= 80 ? '#D97706' : 'var(--accent)'};"></div>
+            </div>
+            <span class="status-pill ${r.cls}">${r.tag}</span>
+          </div>
+        `;
+      }).join('');
+
+      // DIAP
+      document.getElementById('diapTableBody').innerHTML = diapAssets.map(a => `
+        <tr><td><strong>${a.type}</strong></td><td>${a.desc}</td><td>${a.support}</td><td class="num">$${a.valUsd.toLocaleString('es-VE')}</td></tr>
+      `).join('');
+      document.getElementById('diapMobileCards').innerHTML = diapAssets.map(a => `
+        <div class="m-card" style="padding:12px;">
+          <div class="m-card-head"><strong>${a.type}</strong><span class="num">$${a.valUsd.toLocaleString('es-VE')}</span></div>
+          <div style="font-size:12px;color:var(--text-secondary);">${a.desc} · ${a.support}</div>
+        </div>
+      `).join('');
+
+      // SUDEBAN 010.25 Checklist
+      const checks = [
+        ['Identificación de Beneficiario Final (Accionistas > 10 %)', 'Verificado · Cédulas y RIF al día', 'st-green'],
+        ['Declaración Jurada de Origen y Destino de Fondos', 'Cuadrada con Estado de Resultados 2026', 'st-green'],
+        ['Estados Financieros Visados CPC (Cierre anual)', 'Listo para consignar ante el banco', 'st-green'],
+        ['Actualización Anual de Expediente Jurídico (Banesco / R4)', 'Renovación recomendada en Enero 2027', 'st-amber']
+      ];
+      document.getElementById('sudebanChecklist').innerHTML = checks.map(c => `
+        <div style="padding:11px 12px;border-radius:12px;background:var(--surface-muted);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div><strong>${c[0]}</strong><div style="font-size:11.5px;color:var(--text-muted);">${c[1]}</div></div>
+          <span class="status-pill ${c[2]}">${c[2] === 'st-green' ? '✓ Listo' : 'Renovar'}</span>
+        </div>
+      `).join('');
+
+      // RIF Digital Events
+      document.getElementById('rifEventsList').innerHTML = rifEvents.map(ev => `
+        <div style="padding:11px 12px;border-radius:12px;background:${ev.ok ? 'var(--surface-muted)' : '#FFF6E8'};display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div><strong>${ev.label}</strong><div style="font-size:11.5px;color:var(--text-secondary);">${ev.status}</div></div>
+          <span class="status-pill ${ev.ok ? 'st-green' : 'st-amber'}">${ev.ok ? '✓ Al día' : 'Actualizar SENIAT'}</span>
+        </div>
+      `).join('');
+    }
+
+    function resolveSudebanAlert(id) {
+      const item = sudebanAlerts.find(a => a.id === id);
+      if (item) item.done = true;
+      renderShieldModule();
+      showToast('✓ Movimiento respaldado y documentado para el cruce bancario SENIAT–SUDEBAN.');
+    }
+
+    function runSudebanAudit() {
+      showToast('Auditoría completada: 8 empresas cruzadas contra Banesco, Mercantil, BDV, BNC y Banco R4.');
+    }
+
+    function addDemoCryptoAsset() {
+      diapAssets.push({ type: 'Criptoactivos (BTC/USDT)', desc: 'Reserva Tesorería Adicional', support: 'Comprobante de saldo al cierre', valUsd: 8500 });
+      renderShieldModule();
+      showToast('Nuevo activo agregado al borrador de la DIAP.');
+    }
+
+    function triggerRifEventDemo() {
+      rifEvents.unshift({ label: 'Reforma de Junta Directiva (Acta 24/12)', status: 'Obligatorio actualizar RIF Digital en portal SENIAT (SNAT/2026/00080)', ok: false });
+      renderShieldModule();
+      showToast('Alerta creada: debes actualizar el RIF Digital por cambio de Junta Directiva.');
+    }
+
+    function registerContingencyPaper() {
+      document.getElementById('contingencyAlertStrip').style.display = 'flex';
+      showToast('Factura de papel #00412 registrada en Contingencia. Recuerda transmitir el PDF en 24h.');
+    }
+
+    function transmitContingencyNow() {
+      document.getElementById('contingencyAlertStrip').style.display = 'none';
+      showToast('✓ PDF de contingencia #00412 transmitido al SENIAT dentro del plazo legal de 24 horas.');
+    }
+
+    function syncConnectedBanks() {
+      renderBankTable(true);
+      showToast('🔄 Banca Conectada sincronizada (Banco R4, Banesco, Mercantil, BDV): 0 pagos huérfanos, todo conciliado.');
+    }
+
     // ==================== BOOT ====================
     initCompanySelectors();
     renderDashboard();
@@ -3523,6 +3854,7 @@
     renderBankTable(false);
     recalcPrestaciones();
     renderPayrollRoster();
+    renderShieldModule();
   </script>
 </body>
 </html>
